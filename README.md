@@ -1,13 +1,15 @@
 # Barkestry
 
+[![Tests](https://github.com/Paukku/barkestry/actions/workflows/tests.yml/badge.svg)](https://github.com/Paukku/barkestry/actions/workflows/tests.yml)
+
 A small browser-based dog breeding game, built one feature at a time by the
 local AI agents of Dogchestrator. A person approves each plan and its tests
 before the code is written.
 
 ## Status
 
-Early development. The game logic can create a dog with a name, a breed and
-energy. There is no user interface yet.
+Early development. The game logic can create a dog and lets the player play
+with it, rest it and feed it. There is no user interface yet.
 
 ## Getting started
 
