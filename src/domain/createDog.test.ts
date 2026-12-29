@@ -7,9 +7,9 @@ const validName = 'Buddy';
 const invalidName = '';
 
 describe('createDog', () => {
-  it('should return a dog object with the provided name, breed, and energy', () => {
+  it('should return a dog object with the provided name, breed, energy, and hunger', () => {
     const dog = createDog(validName, validBreed);
-    expect(dog).toEqual({ name: validName, breed: validBreed, energy: 100 });
+    expect(dog).toEqual({ name: validName, breed: validBreed, energy: 100, hunger: 0 });
   });
 
   it('should validate that the name is not empty', () => {
@@ -23,5 +23,10 @@ describe('createDog', () => {
   it('should not allow invalid inputs', () => {
     expect(() => createDog(invalidName, invalidBreed)).toThrow('Name cannot be empty');
     expect(() => createDog(validName, invalidBreed)).toThrow('Invalid breed');
+  });
+
+  it('should initialize hunger to 0', () => {
+    const dog = createDog(validName, validBreed);
+    expect(dog.hunger).toBe(0);
   });
 });

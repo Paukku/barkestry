@@ -10,5 +10,5 @@ export function createDog(name: string, breed: string): Dog {
     throw new Error('Invalid breed');
   }
 
-  return { name, breed, energy: 100 };
+  return { name, breed, energy: 100, hunger: 0 };
 }
