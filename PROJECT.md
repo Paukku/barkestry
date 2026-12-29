@@ -19,6 +19,8 @@ The player creates a dog, takes care of it and breeds puppies.
 
 ## Rules
 - Do not use Python in this project.
+- Tests write a dog as an object with every field of `Dog`. They call
+  `createDog` only to test `createDog` itself.
 - Keep game logic out of React components.
 - Functions trust their TypeScript types. Never check at runtime that a dog
   object is valid. Check only values that the requirement mentions.
