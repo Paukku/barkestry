@@ -10,6 +10,11 @@ describe('restDog', () => {
     expect(updatedDog.energy).toBe(100);
   });
 
+  it('should add exactly 20 energy when the limit is not reached', () => {
+    const updatedDog = restDog({ ...validDog, energy: 50 });
+    expect(updatedDog.energy).toBe(70);
+  });
+
   it('should not modify the original dog object', () => {
     const originalDog = { ...validDog };
     restDog(originalDog);

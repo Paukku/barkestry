@@ -17,7 +17,7 @@ describe('feedDog', () => {
   });
 
   it('should set hunger to 0 if it goes below 0', () => {
-    const dogWithLowHunger: Dog = { ...validDog, hunger: 30 };
+    const dogWithLowHunger: Dog = { ...validDog, hunger: 10 };
     const updatedDog = feedDog(dogWithLowHunger);
     expect(updatedDog.hunger).toBe(0);
   });
