@@ -20,6 +20,8 @@ The player creates a dog, takes care of it and breeds puppies.
 ## Rules
 - Do not use Python in this project.
 - Keep game logic out of React components.
+- Functions trust their TypeScript types. Never check at runtime that a dog
+  object is valid. Check only values that the requirement mentions.
 - Do not add dependencies without asking.
 - Stats change only through player actions, never through elapsed time.
 - Code, comments and file names are in English.
