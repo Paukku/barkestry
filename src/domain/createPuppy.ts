@@ -1,0 +1,13 @@
+import { Dog } from './dog';
+
+export function createPuppy(name: string, breed: string, random: number): Dog {
+  const sex = random < 0.5 ? 'female' : 'male';
+  return {
+    name,
+    breed,
+    sex,
+    energy: 100,
+    hunger: 0,
+    age: 0
+  };
+}
