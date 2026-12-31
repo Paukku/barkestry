@@ -22,35 +22,25 @@ describe('playWithDog', () => {
     expect(originalDog).toEqual(validDog);
   });
 
-  it('should set energy to 0 if it goes below 0', () => {
-    const dogWithLowEnergy: Dog = { ...validDog, energy: 5 };
-    const updatedDog = playWithDog(dogWithLowEnergy);
-    expect(updatedDog.energy).toBe(0);
+  it('should throw an error if energy is below 20', () => {
+    const dogWithLowEnergy: Dog = { ...validDog, energy: 19, hunger: 0 };
+    expect(() => playWithDog(dogWithLowEnergy)).toThrow('Dog is too tired to play');
   });
 
-  it('should handle edge cases where energy is already 0 or less than 10', () => {
-    const dogWithZeroEnergy: Dog = { ...validDog, energy: 0 };
-    const updatedDog = playWithDog(dogWithZeroEnergy);
-    expect(updatedDog.energy).toBe(0);
-
-    const dogWithNegativeEnergy: Dog = { ...validDog, energy: -5 };
-    const updatedDogNegativeEnergy = playWithDog(dogWithNegativeEnergy);
-    expect(updatedDogNegativeEnergy.energy).toBe(0);
+  it('should throw an error if hunger is above 90', () => {
+    const dogWithHighHunger: Dog = { ...validDog, energy: 100, hunger: 91 };
+    expect(() => playWithDog(dogWithHighHunger)).toThrow('Dog is too hungry to play');
   });
 
-  it('should cap hunger at 100', () => {
-    const dogWithHighHunger: Dog = { ...validDog, energy: 100, hunger: 95 };
-    const updatedDog = playWithDog(dogWithHighHunger);
+  it('should result in energy 10 when energy is exactly 20', () => {
+    const dogWithExactEnergy: Dog = { ...validDog, energy: 20, hunger: 0 };
+    const updatedDog = playWithDog(dogWithExactEnergy);
+    expect(updatedDog.energy).toBe(10);
+  });
+
+  it('should result in hunger 100 when hunger is exactly 90', () => {
+    const dogWithExactHunger: Dog = { ...validDog, energy: 100, hunger: 90 };
+    const updatedDog = playWithDog(dogWithExactHunger);
     expect(updatedDog.hunger).toBe(100);
-  });
-
-  it('should handle edge cases where hunger is already at or above 100', () => {
-    const dogWithMaxHunger: Dog = { ...validDog, energy: 100, hunger: 100 };
-    const updatedDog = playWithDog(dogWithMaxHunger);
-    expect(updatedDog.hunger).toBe(100);
-
-    const dogWithHungerAboveMax: Dog = { ...validDog, energy: 100, hunger: 110 };
-    const updatedDogAboveMax = playWithDog(dogWithHungerAboveMax);
-    expect(updatedDogAboveMax.hunger).toBe(100);
   });
 });
