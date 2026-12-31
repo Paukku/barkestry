@@ -1,6 +1,6 @@
 import { Dog } from './dog';
 
-export function createDog(name: string, breed: string): Dog {
+export function createDog(name: string, breed: string, sex: 'male' | 'female'): Dog {
   if (name.trim() === '') {
     throw new Error('Name cannot be empty');
   }
@@ -10,5 +10,5 @@ export function createDog(name: string, breed: string): Dog {
     throw new Error('Invalid breed');
   }
 
-  return { name, breed, energy: 100, hunger: 0 };
+  return { name, breed, sex, energy: 100, hunger: 0, age: 2 };
 }

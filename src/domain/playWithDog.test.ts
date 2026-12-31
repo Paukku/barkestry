@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { playWithDog } from './playWithDog';
 import { Dog } from './dog';
 
-const validDog: Dog = { name: 'Buddy', breed: 'Long-haired Collie', energy: 100, hunger: 0 };
+const validDog: Dog = {
+  name: 'Buddy',
+  breed: 'Long-haired Collie',
+  energy: 100,
+  hunger: 0,
+  sex: 'male',
+  age: 2
+};
 
 describe('playWithDog', () => {
   it('should return a new dog object with 10 less energy', () => {
