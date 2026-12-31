@@ -10,6 +10,12 @@ describe('playWithDog', () => {
     expect(updatedDog.energy).toBe(90);
   });
 
+  it('should return a new dog object with 10 more hunger', () => {
+    const dogWithHunger: Dog = { ...validDog, energy: 100, hunger: 50 };
+    const updatedDog = playWithDog(dogWithHunger);
+    expect(updatedDog.hunger).toBe(60);
+  });
+
   it('should not modify the original dog object', () => {
     const originalDog = { ...validDog };
     playWithDog(originalDog);
@@ -30,5 +36,21 @@ describe('playWithDog', () => {
     const dogWithNegativeEnergy: Dog = { ...validDog, energy: -5 };
     const updatedDogNegativeEnergy = playWithDog(dogWithNegativeEnergy);
     expect(updatedDogNegativeEnergy.energy).toBe(0);
+  });
+
+  it('should cap hunger at 100', () => {
+    const dogWithHighHunger: Dog = { ...validDog, energy: 100, hunger: 95 };
+    const updatedDog = playWithDog(dogWithHighHunger);
+    expect(updatedDog.hunger).toBe(100);
+  });
+
+  it('should handle edge cases where hunger is already at or above 100', () => {
+    const dogWithMaxHunger: Dog = { ...validDog, energy: 100, hunger: 100 };
+    const updatedDog = playWithDog(dogWithMaxHunger);
+    expect(updatedDog.hunger).toBe(100);
+
+    const dogWithHungerAboveMax: Dog = { ...validDog, energy: 100, hunger: 110 };
+    const updatedDogAboveMax = playWithDog(dogWithHungerAboveMax);
+    expect(updatedDogAboveMax.hunger).toBe(100);
   });
 });
