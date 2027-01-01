@@ -9,7 +9,10 @@ const puppies: Dog[] = [
     energy: 100,
     hunger: 0,
     sex: 'female',
-    age: 0
+    age: 0,
+    id: 0,
+    motherId: null,
+    fatherId: null
   },
   {
     name: 'Puppy 2',
@@ -17,7 +20,10 @@ const puppies: Dog[] = [
     energy: 100,
     hunger: 0,
     sex: 'male',
-    age: 0
+    age: 0,
+    id: 0,
+    motherId: null,
+    fatherId: null
   }
 ];
 
@@ -32,7 +38,10 @@ describe('keepPuppy', () => {
       energy: puppies[0].energy,
       hunger: puppies[0].hunger,
       sex: puppies[0].sex,
-      age: puppies[0].age
+      age: puppies[0].age,
+      id: puppies[0].id,
+      motherId: puppies[0].motherId,
+      fatherId: puppies[0].fatherId
     });
   });
 

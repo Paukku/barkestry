@@ -8,7 +8,10 @@ const validMother: Dog = {
   energy: 100,
   hunger: 0,
   sex: 'female',
-  age: 3
+  age: 3,
+  id: 0,
+  motherId: null,
+  fatherId: null
 };
 
 const validFather: Dog = {
@@ -17,7 +20,10 @@ const validFather: Dog = {
   energy: 100,
   hunger: 0,
   sex: 'male',
-  age: 3
+  age: 3,
+  id: 0,
+  motherId: null,
+  fatherId: null
 };
 
 describe('canBreed', () => {

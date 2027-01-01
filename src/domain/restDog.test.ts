@@ -8,7 +8,10 @@ const validDog: Dog = {
   energy: 80,
   hunger: 0,
   sex: 'male',
-  age: 2
+  age: 2,
+  id: 0,
+  motherId: null,
+  fatherId: null
 };
 
 describe('restDog', () => {

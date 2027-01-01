@@ -8,7 +8,10 @@ const validMother: Dog = {
   energy: 100, 
   hunger: 0, 
   sex: 'female', 
-  age: 3
+  age: 3,
+  id: 0,
+  motherId: null,
+  fatherId: null
 };
 
 const validFather: Dog = {
@@ -17,7 +20,10 @@ const validFather: Dog = {
   energy: 100, 
   hunger: 0, 
   sex: 'male', 
-  age: 3
+  age: 3,
+  id: 0,
+  motherId: null,
+  fatherId: null
 };
 
 describe('breedDogs', () => {
@@ -43,7 +49,10 @@ describe('breedDogs', () => {
       sex: 'female',
       energy: 100,
       hunger: 0,
-      age: 0
+      age: 0,
+      id: 0,
+      motherId: null,
+      fatherId: null
     });
     expect(callCount).toBe(2);
   });
@@ -64,7 +73,10 @@ describe('breedDogs', () => {
       sex: 'male',
       energy: 100,
       hunger: 0,
-      age: 0
+      age: 0,
+      id: 0,
+      motherId: null,
+      fatherId: null
     });
     expect(puppies[1]).toEqual({
       name: 'Puppy 2',
@@ -72,7 +84,10 @@ describe('breedDogs', () => {
       sex: 'male',
       energy: 100,
       hunger: 0,
-      age: 0
+      age: 0,
+      id: 0,
+      motherId: null,
+      fatherId: null
     });
     expect(puppies[2]).toEqual({
       name: 'Puppy 3',
@@ -80,7 +95,10 @@ describe('breedDogs', () => {
       sex: 'male',
       energy: 100,
       hunger: 0,
-      age: 0
+      age: 0,
+      id: 0,
+      motherId: null,
+      fatherId: null
     });
     expect(callCount).toBe(4);
   });

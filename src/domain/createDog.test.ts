@@ -17,7 +17,10 @@ describe('createDog', () => {
       sex: validSex,
       energy: 100,
       hunger: 0,
-      age: 2
+      age: 2,
+      id: 0,
+      motherId: null,
+      fatherId: null
     });
   });
 
