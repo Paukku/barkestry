@@ -4,8 +4,8 @@ import { areRelated } from './areRelated';
 export function canBreed(mother: Dog, father: Dog): boolean {
   const isMotherFemale = mother.sex === 'female';
   const isFatherMale = father.sex === 'male';
-  const isMotherOldEnough = mother.age >= 2;
-  const isFatherOldEnough = father.age >= 2;
+  const isMotherOldEnough = mother.ageInMonths >= 24;
+  const isFatherOldEnough = father.ageInMonths >= 24;
   const sameBreed = mother.breed === father.breed;
 
   if (areRelated(mother, father)) {

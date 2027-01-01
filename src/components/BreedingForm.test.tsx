@@ -2,52 +2,13 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { BreedingForm } from "./BreedingForm";
 import { Dog } from "../domain/dog";
+import { makeTestDog } from "../domain/makeTestDog";
 
 const mockDogs: Dog[] = [
-  {
-    id: 1,
-    name: "Luna",
-    breed: "Husky",
-    sex: "female",
-    energy: 100,
-    hunger: 0,
-    age: 3,
-    motherId: null,
-    fatherId: null
-  },
-  {
-    id: 2,
-    name: "Apollo",
-    breed: "Husky",
-    sex: "male",
-    energy: 100,
-    hunger: 0,
-    age: 3,
-    motherId: null,
-    fatherId: null
-  },
-  {
-    id: 3,
-    name: "Nova",
-    breed: "White Shepherd",
-    sex: "female",
-    energy: 100,
-    hunger: 0,
-    age: 3,
-    motherId: null,
-    fatherId: null
-  },
-  {
-    id: 4,
-    name: "Rocky",
-    breed: "Husky",
-    sex: "male",
-    energy: 100,
-    hunger: 0,
-    age: 3,
-    motherId: null,
-    fatherId: null
-  }
+  makeTestDog({ id: 1, name: "Luna", breed: "Husky", sex: "female", ageInMonths: 36 }),
+  makeTestDog({ id: 2, name: "Apollo", breed: "Husky", sex: "male", ageInMonths: 36 }),
+  makeTestDog({ id: 3, name: "Nova", breed: "White Shepherd", sex: "female", ageInMonths: 36 }),
+  makeTestDog({ id: 4, name: "Rocky", breed: "Husky", sex: "male", ageInMonths: 36 })
 ];
 
 describe("BreedingForm", () => {

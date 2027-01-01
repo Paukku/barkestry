@@ -1,49 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { updateDog } from "./updateDog";
 import { Dog } from "./dog";
+import { createKennel } from "./createKennel";
 import { Kennel } from "./kennel";
+import { makeTestDog } from "./makeTestDog";
 
 const initialKennel: Kennel = {
+  ...createKennel(),
   dogs: [
-    {
-      name: "Buddy",
-      breed: "Long-haired Collie",
-      energy: 100,
-      hunger: 0,
-      sex: "male",
-      age: 2,
-      id: 1,
-      motherId: null,
-      fatherId: null
-    },
-    {
-      name: "Luna",
-      breed: "Husky",
-      energy: 100,
-      hunger: 0,
-      sex: "female",
-      age: 3,
-      id: 2,
-      motherId: null,
-      fatherId: null
-    }
+    makeTestDog({ name: "Buddy", breed: "Long-haired Collie", sex: "male", id: 1 }),
+    makeTestDog({ name: "Luna", breed: "Husky", sex: "female", ageInMonths: 36, id: 2 })
   ],
   nextId: 3
 };
 
 describe("updateDog", () => {
   it("should return a new kennel with the updated dog at the same index", () => {
-    const updatedDog: Dog = {
-      name: "Buddy Updated",
-      breed: "Long-haired Collie",
-      energy: 90,
-      hunger: 10,
-      sex: "male",
-      age: 2,
-      id: 1,
-      motherId: null,
-      fatherId: null
-    };
+    const updatedDog: Dog = makeTestDog({ name: "Buddy Updated", breed: "Long-haired Collie", energy: 90, hunger: 10, sex: "male", id: 1 });
 
     const newKennel = updateDog(initialKennel, updatedDog);
 
@@ -54,17 +27,7 @@ describe("updateDog", () => {
   });
 
   it("should keep the nextId and other dogs unchanged", () => {
-    const updatedDog: Dog = {
-      name: "Luna Updated",
-      breed: "Husky",
-      energy: 100,
-      hunger: 0,
-      sex: "female",
-      age: 4,
-      id: 2,
-      motherId: null,
-      fatherId: null
-    };
+    const updatedDog: Dog = makeTestDog({ name: "Luna Updated", breed: "Husky", sex: "female", ageInMonths: 48, id: 2 });
 
     const newKennel = updateDog(initialKennel, updatedDog);
 
@@ -74,17 +37,7 @@ describe("updateDog", () => {
   });
 
   it("should not mutate the original kennel or its dogs array", () => {
-    const updatedDog: Dog = {
-      name: "Buddy Updated",
-      breed: "Long-haired Collie",
-      energy: 90,
-      hunger: 10,
-      sex: "male",
-      age: 2,
-      id: 1,
-      motherId: null,
-      fatherId: null
-    };
+    const updatedDog: Dog = makeTestDog({ name: "Buddy Updated", breed: "Long-haired Collie", energy: 90, hunger: 10, sex: "male", id: 1 });
 
     updateDog(initialKennel, updatedDog);
 
@@ -94,17 +47,7 @@ describe("updateDog", () => {
   });
 
   it("should throw an error if the dog ID does not exist in the kennel", () => {
-    const nonExistentDog: Dog = {
-      name: "Ghost",
-      breed: "Husky",
-      energy: 100,
-      hunger: 0,
-      sex: "male",
-      age: 2,
-      id: 99,
-      motherId: null,
-      fatherId: null
-    };
+    const nonExistentDog: Dog = makeTestDog({ name: "Ghost", breed: "Husky", sex: "male", id: 99 });
 
     expect(() => updateDog(initialKennel, nonExistentDog)).toThrow("Dog not found");
   });

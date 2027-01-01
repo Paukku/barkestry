@@ -1,30 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { canBreed } from './canBreed';
 import { Dog } from './dog';
+import { makeTestDog } from './makeTestDog';
 
-const validMother: Dog = {
-  name: 'Luna',
-  breed: 'Husky',
-  energy: 100,
-  hunger: 0,
-  sex: 'female',
-  age: 3,
-  id: 0,
-  motherId: null,
-  fatherId: null
-};
+const validMother: Dog = makeTestDog({ name: 'Luna', breed: 'Husky', sex: 'female', ageInMonths: 36 });
 
-const validFather: Dog = {
-  name: 'Apollo',
-  breed: 'Husky',
-  energy: 100,
-  hunger: 0,
-  sex: 'male',
-  age: 3,
-  id: 0,
-  motherId: null,
-  fatherId: null
-};
+const validFather: Dog = makeTestDog({ name: 'Apollo', breed: 'Husky', sex: 'male', ageInMonths: 36 });
 
 describe('canBreed', () => {
   it('should return true if all conditions are met', () => {
@@ -32,9 +13,9 @@ describe('canBreed', () => {
     expect(result).toBe(true);
   });
 
-  it('should return true if both dogs are exactly age 2', () => {
-    const motherAge2: Dog = { ...validMother, age: 2 };
-    const fatherAge2: Dog = { ...validFather, age: 2 };
+  it('should return true if both dogs are exactly 2 years', () => {
+    const motherAge2: Dog = { ...validMother, ageInMonths: 24 };
+    const fatherAge2: Dog = { ...validFather, ageInMonths: 24 };
     const result = canBreed(motherAge2, fatherAge2);
     expect(result).toBe(true);
   });
@@ -51,14 +32,14 @@ describe('canBreed', () => {
     expect(result).toBe(false);
   });
 
-  it('should return false if the mother is under age 2', () => {
-    const youngMother: Dog = { ...validMother, age: 1 };
+  it('should return false if the mother is under 2 years', () => {
+    const youngMother: Dog = { ...validMother, ageInMonths: 12 };
     const result = canBreed(youngMother, validFather);
     expect(result).toBe(false);
   });
 
-  it('should return false if the father is under age 2', () => {
-    const youngFather: Dog = { ...validFather, age: 1 };
+  it('should return false if the father is under 2 years', () => {
+    const youngFather: Dog = { ...validFather, ageInMonths: 12 };
     const result = canBreed(validMother, youngFather);
     expect(result).toBe(false);
   });
@@ -79,13 +60,13 @@ describe('canBreed', () => {
     const son: Dog = {
       ...validFather,
       sex: 'male',
-      age: 3,
+      ageInMonths: 36,
       breed: 'Husky',
       id: 11,
       motherId: 10,
       fatherId: null
     };
-    // son is male, mother is female, both age 3, same breed
+    // son is male, mother is female, both 3 years old, same breed
     // but they are related
     const result = canBreed(mother, son);
     expect(result).toBe(false);
@@ -101,13 +82,13 @@ describe('canBreed', () => {
     const daughter: Dog = {
       ...validMother,
       sex: 'female',
-      age: 3,
+      ageInMonths: 36,
       breed: 'Husky',
       id: 21,
       motherId: null,
       fatherId: 20
     };
-    // daughter is female, father is male, both age 3, same breed
+    // daughter is female, father is male, both 3 years old, same breed
     // but they are related
     const result = canBreed(daughter, father);
     expect(result).toBe(false);
@@ -117,7 +98,7 @@ describe('canBreed', () => {
     const brother: Dog = {
       ...validFather,
       sex: 'male',
-      age: 3,
+      ageInMonths: 36,
       breed: 'Husky',
       id: 30,
       motherId: 100,
@@ -126,13 +107,13 @@ describe('canBreed', () => {
     const sister: Dog = {
       ...validMother,
       sex: 'female',
-      age: 3,
+      ageInMonths: 36,
       breed: 'Husky',
       id: 31,
       motherId: 100,
       fatherId: 200
     };
-    // brother is male, sister is female, both age 3, same breed
+    // brother is male, sister is female, both 3 years old, same breed
     // but they share parents (siblings)
     const result = canBreed(sister, brother);
     expect(result).toBe(false);

@@ -2,18 +2,9 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Dog } from '../domain/dog';
 import { DogCard } from './DogCard';
+import { makeTestDog } from '../domain/makeTestDog';
 
-const dog: Dog = {
-  name: 'Luna',
-  breed: 'Husky',
-  energy: 50,
-  hunger: 50,
-  sex: 'female',
-  age: 2,
-  id: 1,
-  motherId: null,
-  fatherId: null
-};
+const dog: Dog = makeTestDog({ name: 'Luna', breed: 'Husky', energy: 50, hunger: 50, sex: 'female', id: 1 });
 
 /** Shows the card, clicks a button and returns the dogs given to onChange. */
 function clickButton(shownDog: Dog, name: string): Dog[] {

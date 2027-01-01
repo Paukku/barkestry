@@ -16,7 +16,7 @@ describe('createDog', () => {
       sex: validSex,
       energy: 100,
       hunger: 0,
-      age: 2,
+      ageInMonths: 24,
       id: 0,
       motherId: null,
       fatherId: null
@@ -41,8 +41,8 @@ describe('createDog', () => {
     expect(dog.hunger).toBe(0);
   });
 
-  it('should initialize age to 2', () => {
+  it('should initialize age to 24 months', () => {
     const dog = createDog(validName, validBreed, validSex);
-    expect(dog.age).toBe(2);
+    expect(dog.ageInMonths).toBe(24);
   });
 });

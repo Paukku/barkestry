@@ -1,38 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { addDog } from "./addDog";
 import { Dog } from "./dog";
+import { createKennel } from "./createKennel";
 import { Kennel } from "./kennel";
+import { makeTestDog } from "./makeTestDog";
 
-const initialDog: Dog = {
-  name: "Buddy",
-  breed: "Long-haired Collie",
-  energy: 100,
-  hunger: 0,
-  sex: "male",
-  age: 2,
-  id: 0,
-  motherId: null,
-  fatherId: null
-};
+const initialDog: Dog = makeTestDog({ name: "Buddy", breed: "Long-haired Collie", sex: "male" });
 
 const initialKennel: Kennel = {
+  ...createKennel(),
   dogs: [],
   nextId: 1
 };
 
 const kennelWithDogs: Kennel = {
+  ...createKennel(),
   dogs: [
-    {
-      name: "Dog 1",
-      breed: "Husky",
-      energy: 100,
-      hunger: 0,
-      sex: "female",
-      age: 2,
-      id: 1,
-      motherId: null,
-      fatherId: null
-    }
+    makeTestDog({ name: "Dog 1", breed: "Husky", sex: "female", id: 1 })
   ],
   nextId: 2
 };
@@ -43,17 +27,7 @@ describe("addDog", () => {
     
     expect(newKennel).toBeDefined();
     expect(newKennel.dogs).toHaveLength(1);
-    expect(newKennel.dogs[0]).toEqual({
-      name: "Buddy",
-      breed: "Long-haired Collie",
-      energy: 100,
-      hunger: 0,
-      sex: "male",
-      age: 2,
-      id: 1,
-      motherId: null,
-      fatherId: null
-    });
+    expect(newKennel.dogs[0]).toEqual(makeTestDog({ name: "Buddy", breed: "Long-haired Collie", sex: "male", id: 1 }));
   });
 
   it("should assign the new dog the id of the old nextId", () => {
@@ -68,6 +42,7 @@ describe("addDog", () => {
     expect(newKennel.nextId).toBe(2);
 
     const kennelWithHighId: Kennel = {
+      ...createKennel(),
       dogs: [],
       nextId: 5
     };
@@ -76,17 +51,7 @@ describe("addDog", () => {
   });
 
   it("should keep all other fields of the dog identical", () => {
-    const complexDog: Dog = {
-      name: "Luna",
-      breed: "White Shepherd",
-      energy: 80,
-      hunger: 40,
-      sex: "female",
-      age: 3,
-      id: 99,
-      motherId: 10,
-      fatherId: 20
-    };
+    const complexDog: Dog = makeTestDog({ name: "Luna", breed: "White Shepherd", energy: 80, hunger: 40, sex: "female", ageInMonths: 36, id: 99, motherId: 10, fatherId: 20 });
     
     const newKennel = addDog(initialKennel, complexDog);
     const addedDog = newKennel.dogs[0];
@@ -96,7 +61,7 @@ describe("addDog", () => {
     expect(addedDog.energy).toBe(complexDog.energy);
     expect(addedDog.hunger).toBe(complexDog.hunger);
     expect(addedDog.sex).toBe(complexDog.sex);
-    expect(addedDog.age).toBe(complexDog.age);
+    expect(addedDog.ageInMonths).toBe(complexDog.ageInMonths);
     expect(addedDog.motherId).toBe(complexDog.motherId);
     expect(addedDog.fatherId).toBe(complexDog.fatherId);
   });

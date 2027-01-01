@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { addDog } from './addDog';
 import { breedDogs } from './breedDogs';
 import { canBreed } from './canBreed';
-import { celebrateBirthday } from './celebrateBirthday';
 import { createDog } from './createDog';
 import { createKennel } from './createKennel';
 import { keepPuppy } from './keepPuppy';
@@ -22,12 +21,12 @@ describe('a kennel from the first dogs to grown puppies', () => {
     kennel = addDog(kennel, keepPuppy(daughters, 0, 'Bella'));
     kennel = addDog(kennel, keepPuppy(sons, 1, 'Max'));
     for (const puppy of kennel.dogs.slice(3)) {
-      kennel = updateDog(kennel, celebrateBirthday(celebrateBirthday(puppy)));
+      kennel = updateDog(kennel, { ...puppy, ageInMonths: 24 });
     }
 
     const [bella, max] = kennel.dogs.slice(3);
     expect(kennel.dogs.map((dog) => dog.id)).toEqual([1, 2, 3, 4, 5]);
-    expect(bella.age).toBe(2);
+    expect(bella.ageInMonths).toBe(24);
     expect(canBreed(bella, max)).toBe(false);
     expect(canBreed(luna, max)).toBe(false);
     expect(canBreed(bella, apollo)).toBe(false);

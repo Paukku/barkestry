@@ -4,7 +4,7 @@ export interface Dog {
   energy: number;
   hunger: number;
   sex: 'male' | 'female';
-  age: number;
+  ageInMonths: number;
   id: number;
   motherId: number | null;
   fatherId: number | null;

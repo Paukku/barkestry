@@ -22,8 +22,16 @@ The player creates a dog, takes care of it and breeds puppies.
 
 ## Rules
 - Do not use Python in this project.
-- Tests write a dog as an object with every field of `Dog`. They call
-  `createDog` only to test `createDog` itself.
+- Tests make a dog with `makeTestDog` and give it only the fields that matter:
+  `makeTestDog({ sex: 'male', ageInMonths: 24 })`. It is an adult female Husky
+  with energy 100, id 0 and unknown parents. Only the tests of `createDog` and
+  `createPuppy` write every field.
+- Tests make a kennel with `{ ...createKennel(), dogs: [...] }`, so that a new
+  field of `Kennel` does not change them.
+- When `Dog` gets a new field, add it also to `makeTestDog`.
+- The age of a dog is in full months: 24 is 2 years.
+- Dates are text like '2027-01-05'. Domain functions get the date as a
+  parameter and never read the clock themselves.
 - Keep game logic out of React components. A component calls the functions in
   `src/domain/`. They throw an error when something is not allowed: catch it
   and show its message in an element with `role="status"`.

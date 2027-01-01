@@ -30,7 +30,7 @@ export function DogCard({ dog, onChange }: DogCardProps) {
       <div className="sign">
         <h2>{dog.name}</h2>
         <p>
-          {dog.breed}, {dog.sex}, {dog.age} {dog.age === 1 ? 'year' : 'years'}
+          {dog.breed}, {dog.sex}, {Math.floor(dog.ageInMonths / 12)} years
         </p>
         <StatMeter label="Energy" value={dog.energy} />
         <StatMeter label="Hunger" value={dog.hunger} />

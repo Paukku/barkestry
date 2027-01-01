@@ -69,9 +69,9 @@ ikääntymispisteet, koulutus, periytyminen ja jalostusindeksi. Barkestry eroaa 
   kuin synnyttäessään.
 - V1.17 Narttua ei astuteta enää 8-vuotiaana. Uroksella ei ole yläikärajaa eikä
   pentueiden enimmäismäärää. Tavoite on 2–3 pentuetta nartulle, katso laskelma.
-- V1.18 Lomakkeessa näkyvät vain sopivat koirat. Emoksi voi valita vain nartun, jonka
-  voi astuttaa nyt, ja isäksi vain uroksen, joka sopii valitulle emälle. Jos ketään
-  ei ole, lomake kertoo sen.
+- V1.18 Lomakkeessa näkyvät vain sopivat koirat. Emoksi voi valita vain nartun, jolle
+  on nyt sopiva uros, ja isäksi vain uroksen, joka sopii valitulle emälle. Jos
+  yhtään paria ei ole, lomake kertoo sen.
 
 **Ehtiikö narttu saada 2–3 pentuetta?** Pentueiden väli on vähintään 15 kuukautta:
 12 kuukautta lepoa ja yksi 3 kuukauden askel tiineyttä.
@@ -296,24 +296,7 @@ Uutta verta saa kolmesta paikasta:
 
 ## 13. Version 1 tehtävät agenteille
 
-Esityö (Claude Code): testeille yhteinen apufunktio, joka tekee koiran. Nyt 14
-testitiedostoa kirjoittaa koiran kaikki kentät itse.
-
-1. Muuta ikä kuukausiksi.
-2. Näytä ikä muodossa "2 y 3 mo".
-3. Lisää koiralle syntymäpäivä.
-4. Laske energia yön jälkeen.
-5. Vanhenna yhtä koiraa: 3 kuukautta ja yöunet.
-6. Lisää nartulle tiineys: astutus tallentaa tulevan pentueen.
-7. Synnytä pentue, kun narttu vanhenee, ja muista sen ikä silloin.
-8. Estä astutus: tiine, valinta kesken, alle vuosi synnytyksestä tai 8 vuotta täynnä.
-9. Näytä lomakkeessa vain sopivat koirat.
-10. Valitse ja nimeä pentu: se liittyy kenneliin ja muut katoavat.
-11. Lisää kenneliin ikääntymispisteet ja käytä niistä yksi.
-12. Vaihda päivä koko kennelille ja ohita narttu, jonka valinta on kesken.
-13. Ota koira toisesta kennelistä, enintään kerran neljässä päivässä.
-14. Näkymät: päivä ja pisteet, ikä ja syntymäpäivä, pennun valinta, uusi koira.
-    Jokainen on oma tehtävänsä.
+Tehtävät ovat tiedostossa [BACKLOG.md](../BACKLOG.md).
 
 ## Lähteet
 

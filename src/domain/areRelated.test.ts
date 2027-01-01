@@ -1,18 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { areRelated } from './areRelated';
 import { Dog } from './dog';
+import { makeTestDog } from './makeTestDog';
 
-const dog: Dog = {
-  name: 'Luna',
-  breed: 'Husky',
-  energy: 100,
-  hunger: 0,
-  sex: 'female',
-  age: 2,
-  id: 1,
-  motherId: null,
-  fatherId: null
-};
+const dog: Dog = makeTestDog({ name: 'Luna', breed: 'Husky', sex: 'female', id: 1 });
 
 describe('areRelated', () => {
   it('should return true for a mother and her child in either order', () => {
