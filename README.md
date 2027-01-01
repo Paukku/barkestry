@@ -9,9 +9,10 @@ user interface was made with Claude Code.
 
 ## Status
 
-Early development. In the browser the player can play with three dogs, feed them
-and let them rest. The game logic also covers breeding, but it cannot be used in
-the browser yet. The game is not saved: reloading the page starts it again.
+Early development. In the browser the player can play with four dogs, feed them,
+let them rest and breed them. The puppies join the kennel, but they cannot be
+named and they do not grow up yet. The game is not saved: reloading the page
+starts it again.
 
 ## Getting started
 

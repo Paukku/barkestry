@@ -8,9 +8,9 @@ describe('createStarterKennel', () => {
     expect(dogs.map((dog) => dog.id)).toEqual([1, 2, 3, 4]);
     expect(nextId).toBe(5);
     expect(dogs.map((dog) => dog.breed)).toEqual([
-      'Husky', 
-      'Long-haired Collie', 
-      'White Shepherd', 
+      'Husky',
+      'Long-haired Collie',
+      'White Shepherd',
       'Husky'
     ]);
   });

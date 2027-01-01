@@ -15,10 +15,10 @@ export function App() {
   }
 
   function handleBreed(mother: Dog, father: Dog) {
-    setKennel((current) => {
-      const puppies = breedDogs(mother, father, Math.random);
-      return puppies.reduce((acc, puppy) => addDog(acc, puppy), current);
-    });
+    // React may call the function given to setKennel twice, so the puppies are
+    // drawn outside of it.
+    const puppies = breedDogs(mother, father, Math.random);
+    setKennel((current) => puppies.reduce(addDog, current));
   }
 
   return (

@@ -117,7 +117,7 @@ describe("BreedingForm", () => {
     fireEvent.click(screen.getByRole("button", { name: "Breed" }));
 
     expect(onBreedMock).toHaveBeenCalledWith(
-      mockDogs.find(d => d.id === 1)!, 
+      mockDogs.find(d => d.id === 1)!,
       mockDogs.find(d => d.id === 2)!
     );
   });
