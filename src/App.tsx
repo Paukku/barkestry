@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { DogCard } from './components/DogCard';
+import { BreedingForm } from './components/BreedingForm';
 import { createStarterKennel } from './domain/createStarterKennel';
 import { Dog } from './domain/dog';
 import { updateDog } from './domain/updateDog';
+import { breedDogs } from './domain/breedDogs';
+import { addDog } from './domain/addDog';
 
 export function App() {
   const [kennel, setKennel] = useState(createStarterKennel);
@@ -11,14 +14,20 @@ export function App() {
     setKennel((current) => updateDog(current, dog));
   }
 
+  function handleBreed(mother: Dog, father: Dog) {
+    setKennel((current) => {
+      const puppies = breedDogs(mother, father, Math.random);
+      return puppies.reduce((acc, puppy) => addDog(acc, puppy), current);
+    });
+  }
+
   return (
     <main>
       <header>
-        <h1
-          >Barkestry
-        </h1>
+        <h1>Barkestry</h1>
         <p>{kennel.dogs.length} dogs in your kennel</p>
       </header>
+      <BreedingForm dogs={kennel.dogs} onBreed={handleBreed} />
       <ul className="yard">
         {kennel.dogs.map((dog) => (
           <DogCard key={dog.id} dog={dog} onChange={changeDog} />

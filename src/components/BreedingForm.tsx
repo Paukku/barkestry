@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Dog } from '../domain/dog';
 import { canBreed } from '../domain/canBreed';
 
@@ -15,12 +15,14 @@ export function BreedingForm({ dogs, onBreed }: BreedingFormProps) {
   const males = useMemo(() => dogs.filter(d => d.sex === 'male'), [dogs]);
 
   // Set initial values if not set
-  if (motherId === null && females.length > 0) {
-    setMotherId(females[0].id);
-  }
-  if (fatherId === null && males.length > 0) {
-    setFatherId(males[0].id);
-  }
+  useEffect(() => {
+    if (motherId === null && females.length > 0) {
+      setMotherId(females[0].id);
+    }
+    if (fatherId === null && males.length > 0) {
+      setFatherId(males[0].id);
+    }
+  }, [females, males, motherId, fatherId]);
 
   const mother = useMemo(() => dogs.find(d => d.id === motherId), [dogs, motherId]);
   const father = useMemo(() => dogs.find(d => d.id === fatherId), [dogs, fatherId]);
