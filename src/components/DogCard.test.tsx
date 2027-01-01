@@ -80,7 +80,7 @@ describe('DogCard', () => {
 
   it('should show Choose a puppy first and hide buttons if the dog has newborn puppies', () => {
     render(<DogCard dog={{ ...dog, newbornPuppies: [makeTestDog()] }} onChange={() => {}} ageingPoints={4} onAge={() => {}} />);
-    
+
     expect(screen.getByText('Choose a puppy first')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Play' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Feed' })).not.toBeInTheDocument();
@@ -91,7 +91,7 @@ describe('DogCard', () => {
   it('should show Age 3 months button and call onAge', () => {
     const onAge = vi.fn();
     render(<DogCard dog={dog} onChange={() => {}} ageingPoints={4} onAge={onAge} />);
-    
+
     const button = screen.getByRole('button', { name: 'Age 3 months' });
     expect(button).toBeEnabled();
     fireEvent.click(button);
@@ -100,7 +100,7 @@ describe('DogCard', () => {
 
   it('should disable Age 3 months button when ageingPoints is 0', () => {
     render(<DogCard dog={dog} onChange={() => {}} ageingPoints={0} onAge={() => {}} />);
-    
+
     const button = screen.getByRole('button', { name: 'Age 3 months' });
     expect(button).toBeDisabled();
   });

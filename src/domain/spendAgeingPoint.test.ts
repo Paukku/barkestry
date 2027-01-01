@@ -19,15 +19,15 @@ describe("spendAgeingPoint", () => {
 
     // Check ageingPoints decrement
     expect(newKennel.ageingPoints).toBe(initialKennel.ageingPoints - 1);
-    
+
     // Check dog was aged (24 months -> 27 months)
     const updatedDog = newKennel.dogs.find(d => d.id === 1);
     expect(updatedDog?.ageInMonths).toBe(27);
-    
+
     // Check other dog remains same
     const otherDog = newKennel.dogs.find(d => d.id === 2);
     expect(otherDog).toEqual(initialKennel.dogs[1]);
-    
+
     // Check day remains same
     expect(newKennel.day).toBe(initialKennel.day);
   });
@@ -38,7 +38,7 @@ describe("spendAgeingPoint", () => {
       ageingPoints: 1
     };
     const newKennel = spendAgeingPoint(kennelWithOnePoint, 1, "2027-01-05");
-    
+
     expect(newKennel.ageingPoints).toBe(0);
     expect(newKennel.dogs[0].ageInMonths).toBe(27);
   });

@@ -12,7 +12,7 @@ describe('keepPuppy', () => {
   it('should return a new dog object with the updated name at a valid index', () => {
     const newName = 'Luna';
     const result = keepPuppy(puppies, 0, newName);
-    
+
     expect(result).toEqual({ ...puppies[0], name: newName });
   });
 

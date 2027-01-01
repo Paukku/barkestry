@@ -38,8 +38,8 @@ export function DogCard({ dog, onChange, ageingPoints, onAge }: DogCardProps) {
           {dog.breed}, {dog.sex}, {formatAge(dog.ageInMonths)}
         </p>
         {dog.bornOn !== null && <p>Born {dog.bornOn}</p>}
-        {dog.unbornPuppies.length > 0 && <p>Pregnant</p>}
-        {hasNewbornPuppies && <p>Choose a puppy first</p>}
+        {dog.unbornPuppies.length > 0 && <p className="state">Pregnant</p>}
+        {hasNewbornPuppies && <p className="state">Choose a puppy first</p>}
         <StatMeter label="Energy" value={dog.energy} />
         <StatMeter label="Hunger" value={dog.hunger} />
         {!hasNewbornPuppies && (
@@ -47,10 +47,7 @@ export function DogCard({ dog, onChange, ageingPoints, onAge }: DogCardProps) {
             <button onClick={() => act(playWithDog)}>Play</button>
             <button onClick={() => act(feedDog)}>Feed</button>
             <button onClick={() => act(restDog)}>Rest</button>
-            <button 
-              onClick={onAge}
-              disabled={ageingPoints === 0}
-            >
+            <button onClick={onAge} disabled={ageingPoints === 0}>
               Age 3 months
             </button>
           </div>

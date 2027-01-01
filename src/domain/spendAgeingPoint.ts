@@ -1,4 +1,3 @@
-import { Dog } from './dog';
 import { Kennel } from './kennel';
 import { ageDog } from './ageDog';
 import { updateDog } from './updateDog';

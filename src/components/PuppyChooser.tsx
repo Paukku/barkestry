@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { FormEvent, useId, useState } from 'react';
 import { Dog } from '../domain/dog';
 
 interface PuppyChooserProps {
@@ -7,13 +7,16 @@ interface PuppyChooserProps {
 }
 
 export function PuppyChooser({ mother, onChoose }: PuppyChooserProps) {
-  const [selectedPuppyIndex, setSelectedPuppyIndex] = useState(0);
+  // Two mothers can have puppies at the same time, so each form needs its own group.
+  const groupName = useId();
+  const [chosenIndex, setChosenIndex] = useState(0);
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
 
-  function act() {
+  function choose(event: FormEvent) {
+    event.preventDefault();
     try {
-      onChoose(selectedPuppyIndex, name);
+      onChoose(chosenIndex, name);
       setMessage('');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Something went wrong');
@@ -21,39 +24,29 @@ export function PuppyChooser({ mother, onChoose }: PuppyChooserProps) {
   }
 
   return (
-    <div className="litter">
+    <form className="litter" onSubmit={choose}>
       <h2>Puppies of {mother.name}</h2>
-      <form onSubmit={(e) => {
-        e.preventDefault();
-        act();
-      }}>
+      <div className="puppies">
         {mother.newbornPuppies.map((puppy, index) => (
-          <div key={puppy.id}>
+          <label key={index}>
             <input
               type="radio"
-              id={`puppy-${index}`}
-              name="puppy-selection"
-              value={index}
-              checked={selectedPuppyIndex === index}
-              onChange={(e) => setSelectedPuppyIndex(Number(e.target.value))}
+              name={groupName}
+              checked={chosenIndex === index}
+              onChange={() => setChosenIndex(index)}
             />
-            <label htmlFor={`puppy-${index}`}>
-              {puppy.name}, {puppy.sex}
-            </label>
-          </div>
+            {puppy.name}, {puppy.sex}
+          </label>
         ))}
-        <label htmlFor="puppy-name">Name</label>
-        <input
-          type="text"
-          id="puppy-name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <button type="button" onClick={act}>Keep this puppy</button>
-      </form>
+      </div>
+      <label>
+        Name
+        <input value={name} onChange={(event) => setName(event.target.value)} />
+      </label>
+      <button type="submit">Keep this puppy</button>
       <p className="message" role="status">
         {message}
       </p>
-    </div>
+    </form>
   );
 }

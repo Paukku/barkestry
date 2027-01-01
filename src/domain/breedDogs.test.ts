@@ -19,7 +19,7 @@ describe('breedDogs', () => {
       callCount++;
       return 0;
     };
-    
+
     const puppies = breedDogs(validMother, validFather, randomFn);
 
     expect(puppies).toHaveLength(1);
@@ -33,7 +33,7 @@ describe('breedDogs', () => {
       callCount++;
       return 0.99;
     };
-    
+
     const puppies = breedDogs(validMother, validFather, randomFn);
 
     expect(puppies).toHaveLength(3);
@@ -47,9 +47,9 @@ describe('breedDogs', () => {
     const randomFn = () => 0.5;
     const motherCopy = { ...validMother };
     const fatherCopy = { ...validFather };
-    
+
     breedDogs(validMother, validFather, randomFn);
-    
+
     expect(validMother).toEqual(motherCopy);
     expect(validFather).toEqual(fatherCopy);
   });
@@ -57,7 +57,7 @@ describe('breedDogs', () => {
   it('should return puppies with the mother breed', () => {
     const randomFn = () => 0.5;
     const puppies = breedDogs(validMother, validFather, randomFn);
-    
+
     puppies.forEach(puppy => {
       expect(puppy.breed).toBe(validMother.breed);
     });

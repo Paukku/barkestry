@@ -15,7 +15,7 @@ export function canBreed(mother: Dog, father: Dog): boolean {
   const hasUnbornPuppies = mother.unbornPuppies.length > 0;
   const hasNewbornPuppies = mother.newbornPuppies.length > 0;
   const isTooOld = mother.ageInMonths >= 96;
-  
+
   let isNotRecovered = false;
   if (mother.lastBirthAge !== null) {
     isNotRecovered = (mother.ageInMonths - mother.lastBirthAge) < 12;

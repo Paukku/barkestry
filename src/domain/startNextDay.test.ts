@@ -20,14 +20,14 @@ const initialKennel: Kennel = {
 describe("startNextDay", () => {
   it("should increment day and ageingPoints by 1", () => {
     const newKennel = startNextDay(initialKennel, "2027-01-05");
-    
+
     expect(newKennel.day).toBe(initialKennel.day + 1);
     expect(newKennel.ageingPoints).toBe(initialKennel.ageingPoints + 1);
   });
 
   it("should age dogs without newborn puppies", () => {
     const newKennel = startNextDay(initialKennel, "2027-01-05");
-    
+
     // Every dog in initialKennel has 0 newborn puppies
     newKennel.dogs.forEach((dog, index) => {
       const expectedDog = ageDog(initialKennel.dogs[index], "2027-01-05");
@@ -72,7 +72,7 @@ describe("startNextDay", () => {
 
   it("should preserve the order of dogs", () => {
     const newKennel = startNextDay(initialKennel, "2027-01-05");
-    
+
     expect(newKennel.dogs[0].id).toBe(initialKennel.dogs[0].id);
     expect(newKennel.dogs[1].id).toBe(initialKennel.dogs[1].id);
     expect(newKennel.dogs[2].id).toBe(initialKennel.dogs[2].id);
@@ -81,7 +81,7 @@ describe("startNextDay", () => {
 
   it("should not mutate the original kennel", () => {
     const newKennel = startNextDay(initialKennel, "2027-01-05");
-    
+
     expect(newKennel).not.toBe(initialKennel);
     expect(initialKennel.day).toBe(1);
     expect(initialKennel.ageingPoints).toBe(4);

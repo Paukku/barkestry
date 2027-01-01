@@ -13,14 +13,14 @@ describe('mateDogs', () => {
       callCount++;
       return 0;
     };
-    
+
     const newMother = mateDogs(validMother, validFather, randomFn);
 
     expect(newMother.unbornPuppies).toHaveLength(1);
     expect(newMother.unbornPuppies[0].name).toBe('Puppy 1');
     expect(newMother.unbornPuppies[0].motherId).toBe(7);
     expect(newMother.unbornPuppies[0].fatherId).toBe(8);
-    
+
     // Verify other fields remain the same
     expect(newMother.name).toBe(validMother.name);
     expect(newMother.breed).toBe(validMother.breed);
@@ -31,7 +31,7 @@ describe('mateDogs', () => {
 
   it('should throw an error if the dogs cannot breed', () => {
     const invalidFather: Dog = { ...validFather, breed: 'White Shepherd' };
-    
+
     expect(() => mateDogs(validMother, invalidFather, () => 0.5)).toThrow('Dogs cannot breed');
   });
 
@@ -39,9 +39,9 @@ describe('mateDogs', () => {
     const randomFn = () => 0.5;
     const motherCopy = { ...validMother };
     const fatherCopy = { ...validFather };
-    
+
     mateDogs(validMother, validFather, randomFn);
-    
+
     expect(validMother).toEqual(motherCopy);
     expect(validFather).toEqual(fatherCopy);
   });

@@ -9,10 +9,17 @@ user interface was made with Claude Code.
 
 ## Status
 
-Early development. In the browser the player can play with four dogs, feed them,
-let them rest and breed them. The puppies join the kennel, but they cannot be
-named and they do not grow up yet. The game is not saved: reloading the page
-starts it again.
+Early development. The first version of the breeding cycle can be played in the
+browser:
+
+- Play with the dogs, feed them and let them rest.
+- Breed two unrelated dogs of the same breed. The form lists only suitable dogs.
+- Start the next day, or spend an ageing point to age one dog by three months.
+- When the puppies are born, choose one of them and give it a name.
+- Adopt an unrelated dog from another kennel every four days.
+
+The game is not saved: reloading the page starts it again. The plan for the next
+versions is in `docs/requirements.fi.md` (in Finnish).
 
 ## Getting started
 

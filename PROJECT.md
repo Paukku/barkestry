@@ -47,6 +47,8 @@ The player creates a dog, takes care of it and breeds puppies.
 - Use the existing class names: `yard` is a grid, `dog` one item in it, `sign` a
   wooden box for text and buttons, `actions` a row of buttons and `message` an
   error message.
+- `App` calls a domain function first and gives its result to `setKennel`. An error
+  inside a function given to `setKennel` would not reach the component.
 - Export components and functions by name, never as default.
 - Functions trust their TypeScript types. Never check at runtime that a dog
   object is valid. Check only values that the requirement mentions.

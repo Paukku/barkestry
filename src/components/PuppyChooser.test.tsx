@@ -62,4 +62,19 @@ describe("PuppyChooser", () => {
     const status = screen.getByRole("status");
     expect(status).toHaveTextContent("Invalid name");
   });
+
+  it("keeps the choices of two litters apart", () => {
+    render(
+      <>
+        <PuppyChooser mother={mother} onChoose={vi.fn()} />
+        <PuppyChooser mother={{ ...mother, name: "Nova" }} onChoose={vi.fn()} />
+      </>
+    );
+
+    fireEvent.click(screen.getAllByLabelText("Puppy 2, male")[1]);
+
+    const firstPuppies = screen.getAllByLabelText("Puppy 1, female");
+    expect(firstPuppies[0]).toBeChecked();
+    expect(firstPuppies[1]).not.toBeChecked();
+  });
 });

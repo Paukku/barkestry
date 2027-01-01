@@ -22,7 +22,7 @@ describe("DayBar", () => {
 
   it("should have the 'day' class on its outermost element", () => {
     const { container } = render(<DayBar day={1} ageingPoints={4} onNextDay={vi.fn()} />);
-    
+
     // The outermost element is the first child of the container in this test setup
     expect(container.firstChild).toHaveAttribute("class", "day");
   });

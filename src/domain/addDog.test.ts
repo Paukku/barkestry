@@ -24,7 +24,7 @@ const kennelWithDogs: Kennel = {
 describe("addDog", () => {
   it("should return a new kennel with the added dog as the last element", () => {
     const newKennel = addDog(initialKennel, initialDog);
-    
+
     expect(newKennel).toBeDefined();
     expect(newKennel.dogs).toHaveLength(1);
     expect(newKennel.dogs[0]).toEqual(makeTestDog({ name: "Buddy", breed: "Long-haired Collie", sex: "male", id: 1 }));
@@ -32,7 +32,7 @@ describe("addDog", () => {
 
   it("should assign the new dog the id of the old nextId", () => {
     const newKennel = addDog(kennelWithDogs, initialDog);
-    
+
     // The nextId was 2, so the new dog should have id 2
     expect(newKennel.dogs[1].id).toBe(2);
   });
@@ -52,7 +52,7 @@ describe("addDog", () => {
 
   it("should keep all other fields of the dog identical", () => {
     const complexDog: Dog = makeTestDog({ name: "Luna", breed: "White Shepherd", energy: 80, hunger: 40, sex: "female", ageInMonths: 36, id: 99, motherId: 10, fatherId: 20 });
-    
+
     const newKennel = addDog(initialKennel, complexDog);
     const addedDog = newKennel.dogs[0];
 
