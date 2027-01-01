@@ -13,13 +13,7 @@ export function choosePuppy(kennel: Kennel, motherId: number, puppyIndex: number
 
   const puppy = keepPuppy(mother.newbornPuppies, puppyIndex, newName);
 
-  // The puppy from keepPuppy doesn't have motherId set, so we set it manually
-  const puppyWithMotherId: Dog = { 
-    ...puppy, 
-    motherId: motherId 
-  };
-
-  const kennelWithPuppy = addDog(kennel, puppyWithMotherId);
+  const kennelWithPuppy = addDog(kennel, puppy);
 
   const updatedMother: Dog = {
     ...mother,

@@ -13,8 +13,8 @@ const initialKennel: Kennel = {
       sex: "female",
       id: 1,
       newbornPuppies: [
-        { ...makeTestDog({ name: "Puppy 1" }), id: 0 },
-        { ...makeTestDog({ name: "Puppy 2" }), id: 0 }
+        makeTestDog({ name: "Puppy 1", motherId: 1, fatherId: 5 }),
+        makeTestDog({ name: "Puppy 2", motherId: 1, fatherId: 5 })
       ]
     })
   ],
@@ -31,6 +31,7 @@ describe("choosePuppy", () => {
     expect(addedPuppy.name).toBe("NewName");
     expect(addedPuppy.id).toBe(2);
     expect(addedPuppy.motherId).toBe(1);
+    expect(addedPuppy.fatherId).toBe(5);
 
     // Check if mother's newborns are cleared
     const mother = newKennel.dogs[0];
