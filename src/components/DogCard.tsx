@@ -3,6 +3,7 @@ import { Dog } from '../domain/dog';
 import { feedDog } from '../domain/feedDog';
 import { playWithDog } from '../domain/playWithDog';
 import { restDog } from '../domain/restDog';
+import { formatAge } from '../domain/formatAge';
 import { DogPicture } from './DogPicture';
 import { StatMeter } from './StatMeter';
 
@@ -30,7 +31,7 @@ export function DogCard({ dog, onChange }: DogCardProps) {
       <div className="sign">
         <h2>{dog.name}</h2>
         <p>
-          {dog.breed}, {dog.sex}, {Math.floor(dog.ageInMonths / 12)} years
+          {dog.breed}, {dog.sex}, {formatAge(dog.ageInMonths)}
         </p>
         <StatMeter label="Energy" value={dog.energy} />
         <StatMeter label="Hunger" value={dog.hunger} />

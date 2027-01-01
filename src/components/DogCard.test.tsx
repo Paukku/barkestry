@@ -4,7 +4,7 @@ import { Dog } from '../domain/dog';
 import { DogCard } from './DogCard';
 import { makeTestDog } from '../domain/makeTestDog';
 
-const dog: Dog = makeTestDog({ name: 'Luna', breed: 'Husky', energy: 50, hunger: 50, sex: 'female', id: 1 });
+const dog: Dog = makeTestDog({ name: 'Luna', breed: 'Husky', energy: 50, hunger: 50, sex: 'female', id: 1, ageInMonths: 27 });
 
 /** Shows the card, clicks a button and returns the dogs given to onChange. */
 function clickButton(shownDog: Dog, name: string): Dog[] {
@@ -19,7 +19,7 @@ describe('DogCard', () => {
     render(<DogCard dog={dog} onChange={() => {}} />);
 
     expect(screen.getByRole('heading', { name: 'Luna' })).toBeInTheDocument();
-    expect(screen.getByText('Husky, female, 2 years')).toBeInTheDocument();
+    expect(screen.getByText('Husky, female, 2 y 3 mo')).toBeInTheDocument();
   });
 
   it('should play with the dog', () => {
@@ -46,5 +46,20 @@ describe('DogCard', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
 
     expect(screen.queryByText('Dog is too tired to play')).not.toBeInTheDocument();
+  });
+
+  it('should display correct age for 24 months', () => {
+    render(<DogCard dog={{ ...dog, ageInMonths: 24 }} onChange={() => {}} />);
+    expect(screen.getByText('Husky, female, 2 y')).toBeInTheDocument();
+  });
+
+  it('should display correct age for 3 months', () => {
+    render(<DogCard dog={{ ...dog, ageInMonths: 3 }} onChange={() => {}} />);
+    expect(screen.getByText('Husky, female, 3 mo')).toBeInTheDocument();
+  });
+
+  it('should display correct age for 0 months', () => {
+    render(<DogCard dog={{ ...dog, ageInMonths: 0 }} onChange={() => {}} />);
+    expect(screen.getByText('Husky, female, 0 mo')).toBeInTheDocument();
   });
 });
