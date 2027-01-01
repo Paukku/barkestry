@@ -118,4 +118,71 @@ describe('canBreed', () => {
     const result = canBreed(sister, brother);
     expect(result).toBe(false);
   });
+
+  it('should return false if mother has unborn puppies', () => {
+    const motherWithUnborn: Dog = {
+      ...validMother,
+      unbornPuppies: [makeTestDog()]
+    };
+    const result = canBreed(motherWithUnborn, validFather);
+    expect(result).toBe(false);
+  });
+
+  it('should return false if mother has newborn puppies', () => {
+    const motherWithNewborn: Dog = {
+      ...validMother,
+      newbornPuppies: [makeTestDog()]
+    };
+    const result = canBreed(motherWithNewborn, validFather);
+    expect(result).toBe(false);
+  });
+
+  it('should return false if mother is less than 12 months older than her last birth age', () => {
+    // lastBirthAge 27, age 38 (diff 11 < 12) -> false
+    const motherTooYoung: Dog = {
+      ...validMother,
+      ageInMonths: 38,
+      lastBirthAge: 27
+    };
+    const result = canBreed(motherTooYoung, validFather);
+    expect(result).toBe(false);
+  });
+
+  it('should return true if mother is exactly 12 months older than her last birth age', () => {
+    // lastBirthAge 27, age 39 (diff 12 >= 12) -> true
+    const motherOldEnough: Dog = {
+      ...validMother,
+      ageInMonths: 39,
+      lastBirthAge: 27
+    };
+    const result = canBreed(motherOldEnough, validFather);
+    expect(result).toBe(true);
+  });
+
+  it('should return false if mother is 96 months or older', () => {
+    const oldMother: Dog = {
+      ...validMother,
+      ageInMonths: 96
+    };
+    const result = canBreed(oldMother, validFather);
+    expect(result).toBe(false);
+  });
+
+  it('should return true if mother is 95 months old', () => {
+    const mother95: Dog = {
+      ...validMother,
+      ageInMonths: 95
+    };
+    const result = canBreed(mother95, validFather);
+    expect(result).toBe(true);
+  });
+
+  it('should return true if father is 120 months old', () => {
+    const oldFather: Dog = {
+      ...validFather,
+      ageInMonths: 120
+    };
+    const result = canBreed(validMother, oldFather);
+    expect(result).toBe(true);
+  });
 });
