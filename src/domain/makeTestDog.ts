@@ -7,6 +7,7 @@ export function makeTestDog(changes: Partial<Dog> = {}): Dog {
     breed: 'Husky',
     sex: 'female',
     ageInMonths: 24,
+    bornOn: null,
     energy: 100,
     hunger: 0,
     id: 0,

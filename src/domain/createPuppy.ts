@@ -9,6 +9,7 @@ export function createPuppy(name: string, breed: string, random: number): Dog {
     energy: 100,
     hunger: 0,
     ageInMonths: 0,
+    bornOn: null,
     id: 0,
     motherId: null,
     fatherId: null

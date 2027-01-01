@@ -3,12 +3,13 @@ import { DogCard } from './components/DogCard';
 import { BreedingForm } from './components/BreedingForm';
 import { createStarterKennel } from './domain/createStarterKennel';
 import { Dog } from './domain/dog';
+import { formatDate } from './domain/formatDate';
 import { updateDog } from './domain/updateDog';
 import { breedDogs } from './domain/breedDogs';
 import { addDog } from './domain/addDog';
 
 export function App() {
-  const [kennel, setKennel] = useState(createStarterKennel);
+  const [kennel, setKennel] = useState(() => createStarterKennel(formatDate(new Date())));
 
   function changeDog(dog: Dog) {
     setKennel((current) => updateDog(current, dog));

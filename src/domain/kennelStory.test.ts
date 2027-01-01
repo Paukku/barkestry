@@ -11,9 +11,9 @@ import { updateDog } from './updateDog';
 describe('a kennel from the first dogs to grown puppies', () => {
   it('should not let a grown puppy breed with its relatives', () => {
     let kennel = createKennel();
-    kennel = addDog(kennel, createDog('Luna', 'Husky', 'female'));
-    kennel = addDog(kennel, createDog('Apollo', 'Husky', 'male'));
-    kennel = addDog(kennel, createDog('Nova', 'Husky', 'female'));
+    kennel = addDog(kennel, createDog('Luna', 'Husky', 'female', '2027-01-05'));
+    kennel = addDog(kennel, createDog('Apollo', 'Husky', 'male', '2027-01-05'));
+    kennel = addDog(kennel, createDog('Nova', 'Husky', 'female', '2027-01-05'));
     const [luna, apollo, nova] = kennel.dogs;
 
     const daughters = breedDogs(luna, apollo, () => 0);
