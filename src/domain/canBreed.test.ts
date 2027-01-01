@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { canBreed } from './canBreed';
 import { Dog } from './dog';
-import { areRelated } from './areRelated';
 
 const validMother: Dog = {
   name: 'Luna',

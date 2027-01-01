@@ -6,7 +6,6 @@ const invalidBreed = 'Unknown Breed';
 const validName = 'Buddy';
 const invalidName = '';
 const validSex = 'male';
-const invalidSex = 'robot';
 
 describe('createDog', () => {
   it('should return a dog object with the provided name, breed, sex, and initial energy, hunger, and age', () => {

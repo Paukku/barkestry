@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { createKennel } from './createKennel';
-import { Kennel } from './kennel';
 
 describe('createKennel', () => {
   it('should return a kennel with an empty dogs array and nextId 1', () => {

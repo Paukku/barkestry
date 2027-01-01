@@ -45,6 +45,10 @@ describe('keepPuppy', () => {
     });
   });
 
+  it('should return the second puppy for index 1', () => {
+    expect(keepPuppy(puppies, 1, 'Max')).toEqual({ ...puppies[1], name: 'Max' });
+  });
+
   it('should throw an error if the index is out of bounds (negative)', () => {
     expect(() => keepPuppy(puppies, -1, 'Luna')).toThrow();
   });

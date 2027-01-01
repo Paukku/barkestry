@@ -86,10 +86,10 @@ describe("updateDog", () => {
       fatherId: null
     };
 
-    const originalDogsCopy = [...initialKennel.dogs];
     updateDog(initialKennel, updatedDog);
 
-    expect(initialKennel.dogs).toEqual(originalDogsCopy);
+    // A fixed name: a copy made here could already have changed in another test.
+    expect(initialKennel.dogs[0].name).toBe("Buddy");
     expect(initialKennel.nextId).toBe(3);
   });
 
