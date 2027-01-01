@@ -4,11 +4,11 @@ A small browser-based dog breeding game demo.
 The player creates a dog, takes care of it and breeds puppies.
 
 ## Current scope
-- Only game logic in `src/domain/`.
-- No React components or other user interface yet.
+- The agents write only game logic in `src/domain/`.
+- The user interface exists, but the agents do not change it yet.
 
 ## Technologies
-- React and TypeScript
+- React and TypeScript, built with Vite
 - Vitest for tests
 - Dogs are drawn in the browser as SVG layers, not as image files
 
