@@ -10,9 +10,11 @@ import { StatMeter } from './StatMeter';
 interface DogCardProps {
   dog: Dog;
   onChange: (dog: Dog) => void;
+  ageingPoints: number;
+  onAge: () => void;
 }
 
-export function DogCard({ dog, onChange }: DogCardProps) {
+export function DogCard({ dog, onChange, ageingPoints, onAge }: DogCardProps) {
   const [message, setMessage] = useState('');
 
   // The rules of the game throw an error when something is not allowed.
@@ -45,6 +47,12 @@ export function DogCard({ dog, onChange }: DogCardProps) {
             <button onClick={() => act(playWithDog)}>Play</button>
             <button onClick={() => act(feedDog)}>Feed</button>
             <button onClick={() => act(restDog)}>Rest</button>
+            <button 
+              onClick={onAge}
+              disabled={ageingPoints === 0}
+            >
+              Age 3 months
+            </button>
           </div>
         )}
         <p className="message" role="status">

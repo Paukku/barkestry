@@ -63,4 +63,21 @@ describe('App', () => {
     expect(screen.getByText('Ageing points: 5')).toBeInTheDocument();
     expect(screen.getByText('Husky, female, 2 y 3 mo')).toBeInTheDocument();
   });
+
+  it('should decrement ageing points and age the dog when clicking Age 3 months', () => {
+    render(<App />);
+    
+    // The first dog is Luna. 
+    // We find the button for the first dog card.
+    const ageButtons = screen.getAllByRole('button', { name: 'Age 3 months' });
+    expect(ageButtons).toHaveLength(4);
+    
+    fireEvent.click(ageButtons[0]);
+
+    // Check that ageing points decreased from 4 to 3
+    expect(screen.getByText('Ageing points: 3')).toBeInTheDocument();
+    
+    // Check that Luna's age increased from 2y to 2y 3mo
+    expect(screen.getByText('Husky, female, 2 y 3 mo')).toBeInTheDocument();
+  });
 });

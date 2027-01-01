@@ -8,6 +8,7 @@ import { formatDate } from './domain/formatDate';
 import { mateDogs } from './domain/mateDogs';
 import { startNextDay } from './domain/startNextDay';
 import { updateDog } from './domain/updateDog';
+import { spendAgeingPoint } from './domain/spendAgeingPoint';
 
 export function App() {
   const [kennel, setKennel] = useState(() => createStarterKennel(formatDate(new Date())));
@@ -25,6 +26,10 @@ export function App() {
     setKennel((current) => startNextDay(current, formatDate(new Date())));
   }
 
+  function handleAge(dogId: number) {
+    setKennel((current) => spendAgeingPoint(current, dogId, formatDate(new Date())));
+  }
+
   return (
     <main>
       <header>
@@ -35,7 +40,13 @@ export function App() {
       <BreedingForm dogs={kennel.dogs} onBreed={handleBreed} />
       <ul className="yard">
         {kennel.dogs.map((dog) => (
-          <DogCard key={dog.id} dog={dog} onChange={changeDog} />
+          <DogCard 
+            key={dog.id} 
+            dog={dog} 
+            onChange={changeDog} 
+            ageingPoints={kennel.ageingPoints} 
+            onAge={() => handleAge(dog.id)} 
+          />
         ))}
       </ul>
     </main>
