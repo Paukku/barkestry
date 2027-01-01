@@ -9,7 +9,7 @@ const validMother: Dog = {
   hunger: 0, 
   sex: 'female', 
   age: 3,
-  id: 0,
+  id: 7,
   motherId: null,
   fatherId: null
 };
@@ -21,7 +21,7 @@ const validFather: Dog = {
   hunger: 0, 
   sex: 'male', 
   age: 3,
-  id: 0,
+  id: 8,
   motherId: null,
   fatherId: null
 };
@@ -33,7 +33,6 @@ describe('breedDogs', () => {
   });
 
   it('should return 1 female puppy when random always returns 0', () => {
-    // We use a manual counter to verify the number of calls since toHaveBeenCalledTimes is not allowed
     let callCount = 0;
     const randomFn = () => {
       callCount++;
@@ -51,8 +50,8 @@ describe('breedDogs', () => {
       hunger: 0,
       age: 0,
       id: 0,
-      motherId: null,
-      fatherId: null
+      motherId: 7,
+      fatherId: 8
     });
     expect(callCount).toBe(2);
   });
@@ -75,8 +74,8 @@ describe('breedDogs', () => {
       hunger: 0,
       age: 0,
       id: 0,
-      motherId: null,
-      fatherId: null
+      motherId: 7,
+      fatherId: 8
     });
     expect(puppies[1]).toEqual({
       name: 'Puppy 2',
@@ -86,8 +85,8 @@ describe('breedDogs', () => {
       hunger: 0,
       age: 0,
       id: 0,
-      motherId: null,
-      fatherId: null
+      motherId: 7,
+      fatherId: 8
     });
     expect(puppies[2]).toEqual({
       name: 'Puppy 3',
@@ -97,8 +96,8 @@ describe('breedDogs', () => {
       hunger: 0,
       age: 0,
       id: 0,
-      motherId: null,
-      fatherId: null
+      motherId: 7,
+      fatherId: 8
     });
     expect(callCount).toBe(4);
   });
