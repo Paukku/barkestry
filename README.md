@@ -9,7 +9,8 @@ before the code is written.
 ## Status
 
 Early development. The game logic can create a dog and lets the player play
-with it, rest it and feed it. There is no user interface yet.
+with it, rest it and feed it. Dogs can have puppies, but not with close
+relatives, and a kennel holds the player's dogs. There is no user interface yet.
 
 ## Getting started
 

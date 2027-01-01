@@ -13,7 +13,11 @@ export function breedDogs(mother: Dog, father: Dog, random: () => number): Dog[]
 
   for (let i = 0; i < litterSize; i++) {
     const puppy = createPuppy(`Puppy ${i + 1}`, mother.breed, random());
-    puppies.push(puppy);
+    puppies.push({
+      ...puppy,
+      motherId: mother.id,
+      fatherId: father.id
+    });
   }
 
   return puppies;

@@ -8,7 +8,10 @@ const validDog: Dog = {
   energy: 100,
   hunger: 0,
   sex: 'male',
-  age: 2
+  age: 2,
+  id: 0,
+  motherId: null,
+  fatherId: null
 };
 
 describe('celebrateBirthday', () => {
@@ -43,5 +46,8 @@ describe('celebrateBirthday', () => {
     expect(updatedDog.energy).toBe(validDog.energy);
     expect(updatedDog.hunger).toBe(validDog.hunger);
     expect(updatedDog.sex).toBe(validDog.sex);
+    expect(updatedDog.id).toBe(validDog.id);
+    expect(updatedDog.motherId).toBe(validDog.motherId);
+    expect(updatedDog.fatherId).toBe(validDog.fatherId);
   });
 });

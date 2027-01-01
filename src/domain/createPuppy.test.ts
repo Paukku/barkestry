@@ -10,7 +10,10 @@ describe('createPuppy', () => {
       sex: 'female',
       energy: 100,
       hunger: 0,
-      age: 0
+      age: 0,
+      id: 0,
+      motherId: null,
+      fatherId: null
     });
   });
 
