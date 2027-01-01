@@ -29,18 +29,26 @@ describe('App', () => {
     expect(screen.queryByRole('option', { name: 'Nova' })).not.toBeInTheDocument();
   });
 
-  it('should add puppies to the kennel and update count when breeding Luna and Rocky', () => {
+  it('should make the mother pregnant and keep the kennel count the same when breeding Luna and Rocky', () => {
     render(<App />);
 
     const breedButton = screen.getByRole('button', { name: 'Breed' });
     fireEvent.click(breedButton);
 
-    // The count should be greater than 4
+    // The count should still be 4
     const countText = screen.getByText(/dogs in your kennel/);
     const count = parseInt(countText.textContent?.replace(/\D/g, '') || '0', 10);
-    expect(count).toBeGreaterThan(4);
+    expect(count).toBe(4);
 
-    // Check if at least one puppy is shown using role to avoid ambiguity with select options
-    expect(screen.getByRole('heading', { name: 'Puppy 1' })).toBeInTheDocument();
+    // Luna should now show 'Pregnant'
+    expect(screen.getByText('Pregnant')).toBeInTheDocument();
+
+    // Luna should no longer be in the Mother select
+    expect(screen.queryByRole('option', { name: 'Luna' })).not.toBeInTheDocument();
+    
+    // The form should now show 'No dogs can breed now'
+    // Since there might be multiple status roles, we check for the specific text content
+    const statusMessages = screen.getAllByRole('status');
+    expect(statusMessages.some(el => el.textContent === 'No dogs can breed now')).toBe(true);
   });
 });

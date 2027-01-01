@@ -5,8 +5,7 @@ import { createStarterKennel } from './domain/createStarterKennel';
 import { Dog } from './domain/dog';
 import { formatDate } from './domain/formatDate';
 import { updateDog } from './domain/updateDog';
-import { breedDogs } from './domain/breedDogs';
-import { addDog } from './domain/addDog';
+import { mateDogs } from './domain/mateDogs';
 
 export function App() {
   const [kennel, setKennel] = useState(() => createStarterKennel(formatDate(new Date())));
@@ -16,16 +15,16 @@ export function App() {
   }
 
   function handleBreed(mother: Dog, father: Dog) {
-    // React may call the function given to setKennel twice, so the puppies are
-    // drawn outside of it.
-    const puppies = breedDogs(mother, father, Math.random);
-    setKennel((current) => puppies.reduce(addDog, current));
+    const pregnantMother = mateDogs(mother, father, Math.random);
+    setKennel((current) => updateDog(current, pregnantMother));
   }
 
   return (
     <main>
       <header>
-        <h1>Barkestry</h1>
+        <h1
+          >Barkestry</h1
+        >
         <p>{kennel.dogs.length} dogs in your kennel</p>
       </header>
       <BreedingForm dogs={kennel.dogs} onBreed={handleBreed} />
