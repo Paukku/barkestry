@@ -1,0 +1,59 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { Dog } from '../domain/dog';
+import { DogCard } from './DogCard';
+
+const dog: Dog = {
+  name: 'Luna',
+  breed: 'Husky',
+  energy: 50,
+  hunger: 50,
+  sex: 'female',
+  age: 2,
+  id: 1,
+  motherId: null,
+  fatherId: null
+};
+
+/** Shows the card, clicks a button and returns the dogs given to onChange. */
+function clickButton(shownDog: Dog, name: string): Dog[] {
+  const changes: Dog[] = [];
+  render(<DogCard dog={shownDog} onChange={(changed) => changes.push(changed)} />);
+  fireEvent.click(screen.getByRole('button', { name }));
+  return changes;
+}
+
+describe('DogCard', () => {
+  it('should show the name and the facts of the dog', () => {
+    render(<DogCard dog={dog} onChange={() => {}} />);
+
+    expect(screen.getByRole('heading', { name: 'Luna' })).toBeInTheDocument();
+    expect(screen.getByText('Husky, female, 2 years')).toBeInTheDocument();
+  });
+
+  it('should play with the dog', () => {
+    expect(clickButton(dog, 'Play')).toEqual([{ ...dog, energy: 40, hunger: 60 }]);
+  });
+
+  it('should feed the dog', () => {
+    expect(clickButton(dog, 'Feed')).toEqual([{ ...dog, hunger: 20 }]);
+  });
+
+  it('should let the dog rest', () => {
+    expect(clickButton(dog, 'Rest')).toEqual([{ ...dog, energy: 70 }]);
+  });
+
+  it('should tell why a tired dog cannot play', () => {
+    const changes = clickButton({ ...dog, energy: 10 }, 'Play');
+
+    expect(changes).toEqual([]);
+    expect(screen.getByText('Dog is too tired to play')).toBeInTheDocument();
+  });
+
+  it('should remove the message after an allowed action', () => {
+    clickButton({ ...dog, energy: 10 }, 'Play');
+    fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
+
+    expect(screen.queryByText('Dog is too tired to play')).not.toBeInTheDocument();
+  });
+});

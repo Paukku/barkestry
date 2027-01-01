@@ -7,6 +7,8 @@ commit message.
 - Add a new field to the dog before the functions that use it.
 - Give exact examples like "a dog with energy 5 gets energy 0": one for the
   normal case and one for every limit. Dogchestrator checks that they are tested.
+- Make a new component in one task and show it in the game in the next one. Say
+  in the first task that `App` does not change yet.
 
 - [x] Create a dog: Add a createDog function. It takes a name and a breed and returns a dog. An empty name or an unknown breed is not allowed.
 - [x] Add energy: A dog also has energy. A new dog has energy 100.

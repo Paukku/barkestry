@@ -4,8 +4,8 @@
 
 A small browser-based dog breeding game, built one feature at a time by the
 local AI agents of Dogchestrator. A person approves each plan and its tests
-before the code is written. The agents write the game logic; the user interface
-was made with Claude Code.
+before the code is written. The agents wrote most of the game logic; the first
+user interface was made with Claude Code.
 
 ## Status
 
@@ -22,6 +22,6 @@ npm install
 npm run dev
 ```
 
-Then open the address that it prints. `npm test` runs the tests of the game logic.
+Then open the address that it prints. `npm test` runs the tests.
 
 `PROJECT.md` describes the technologies and rules that the agents follow.
