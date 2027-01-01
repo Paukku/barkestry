@@ -1,0 +1,169 @@
+:root {
+  color-scheme: light;
+  --ink: #2b1d12;
+  --sky: #8fd0ee;
+  --grass: #5aa845;
+  --grass-dark: #3f8a3a;
+  --wood: #f3d9a8;
+  --wood-dark: #a9713a;
+  --accent: #d9412b;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 16px/1.5 ui-rounded, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  /* From the nearest to the farthest: the lawn, two hills and the sky. */
+  background:
+    linear-gradient(transparent 600px, var(--grass) 600px) no-repeat,
+    radial-gradient(120% 420px at 15% 620px, var(--grass) 99%, transparent) no-repeat,
+    radial-gradient(110% 420px at 90% 560px, #7cc15a 99%, transparent) no-repeat,
+    linear-gradient(var(--sky), #dff3fb 340px, var(--grass) 341px) no-repeat,
+    var(--grass);
+}
+
+main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 44px) 20px 48px;
+}
+
+header {
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(36px, 7vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin: 6px 0 0;
+  font-size: 18px;
+}
+
+.yard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 32px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dog svg {
+  width: min(100%, 250px);
+}
+
+/* A wooden sign in front of each dog. */
+.sign {
+  width: 100%;
+  max-width: 360px;
+  margin-top: 4px;
+  padding: 16px 20px 12px;
+  border: 3px solid var(--wood-dark);
+  border-radius: 14px;
+  background: var(--wood);
+  box-shadow: 0 6px 0 var(--grass-dark);
+}
+
+.sign h2 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.sign p {
+  margin: 2px 0 12px;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: 62px 1fr 32px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat span:last-child {
+  text-align: right;
+}
+
+.bar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #d2ab6d;
+}
+
+.bar div {
+  height: 100%;
+  border-radius: 7px;
+  background: #2f7fb8;
+  transition: width 0.25s;
+}
+
+.hunger .bar div {
+  background: var(--accent);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4d3522;
+}
+
+button:active {
+  transform: translateY(2px);
+}
+
+button:focus-visible {
+  outline: 3px solid #2f7fb8;
+  outline-offset: 2px;
+}
+
+/* Keeps its height, so that the sign does not jump when a message appears. */
+.sign .message {
+  min-height: 24px;
+  margin: 8px 0 0;
+  color: #9c2413;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
