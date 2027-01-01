@@ -6,8 +6,8 @@ describe('App', () => {
   it('should show the dogs of the starter kennel', () => {
     render(<App />);
 
-    expect(screen.getByText('3 dogs in your kennel')).toBeInTheDocument();
-    for (const name of ['Luna', 'Apollo', 'Nova']) {
+    expect(screen.getByText('4 dogs in your kennel')).toBeInTheDocument();
+    for (const name of ['Luna', 'Apollo', 'Nova', 'Rocky']) {
       expect(screen.getByRole('heading', { name })).toBeInTheDocument();
     }
   });
@@ -18,6 +18,6 @@ describe('App', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Play' })[1]);
 
     const energies = screen.getAllByRole('meter', { name: 'Energy' });
-    expect(energies.map((meter) => meter.getAttribute('aria-valuenow'))).toEqual(['100', '90', '100']);
+    expect(energies.map((meter) => meter.getAttribute('aria-valuenow'))).toEqual(['100', '90', '100', '100']);
   });
 });

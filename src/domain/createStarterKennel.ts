@@ -8,7 +8,8 @@ export function createStarterKennel(): Kennel {
   const dogs = [
     createDog('Luna', 'Husky', 'female'),
     createDog('Apollo', 'Long-haired Collie', 'male'),
-    createDog('Nova', 'White Shepherd', 'female')
+    createDog('Nova', 'White Shepherd', 'female'),
+    createDog('Rocky', 'Husky', 'male')
   ];
   return dogs.reduce(addDog, createKennel());
 }

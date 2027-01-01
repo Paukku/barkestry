@@ -14,7 +14,9 @@ export function App() {
   return (
     <main>
       <header>
-        <h1>Barkestry</h1>
+        <h1
+          >Barkestry
+        </h1>
         <p>{kennel.dogs.length} dogs in your kennel</p>
       </header>
       <ul className="yard">
