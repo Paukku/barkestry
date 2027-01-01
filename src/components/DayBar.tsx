@@ -1,5 +1,3 @@
-import { ReactNode } from 'react';
-
 interface DayBarProps {
   day: number;
   ageingPoints: number;

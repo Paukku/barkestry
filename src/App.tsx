@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { DogCard } from './components/DogCard';
 import { BreedingForm } from './components/BreedingForm';
+import { DayBar } from './components/DayBar';
+import { DogCard } from './components/DogCard';
 import { createStarterKennel } from './domain/createStarterKennel';
 import { Dog } from './domain/dog';
 import { formatDate } from './domain/formatDate';
-import { updateDog } from './domain/updateDog';
 import { mateDogs } from './domain/mateDogs';
+import { startNextDay } from './domain/startNextDay';
+import { updateDog } from './domain/updateDog';
 
 export function App() {
   const [kennel, setKennel] = useState(() => createStarterKennel(formatDate(new Date())));
@@ -19,14 +21,17 @@ export function App() {
     setKennel((current) => updateDog(current, pregnantMother));
   }
 
+  function handleNextDay() {
+    setKennel((current) => startNextDay(current, formatDate(new Date())));
+  }
+
   return (
     <main>
       <header>
-        <h1
-          >Barkestry</h1
-        >
+        <h1>Barkestry</h1>
         <p>{kennel.dogs.length} dogs in your kennel</p>
       </header>
+      <DayBar day={kennel.day} ageingPoints={kennel.ageingPoints} onNextDay={handleNextDay} />
       <BreedingForm dogs={kennel.dogs} onBreed={handleBreed} />
       <ul className="yard">
         {kennel.dogs.map((dog) => (

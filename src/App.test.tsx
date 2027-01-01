@@ -51,4 +51,16 @@ describe('App', () => {
     const statusMessages = screen.getAllByRole('status');
     expect(statusMessages.some(el => el.textContent === 'No dogs can breed now')).toBe(true);
   });
+
+  it('should start the next day for every dog', () => {
+    render(<App />);
+    expect(screen.getByText('Day 1')).toBeInTheDocument();
+    expect(screen.getByText('Ageing points: 4')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next day' }));
+
+    expect(screen.getByText('Day 2')).toBeInTheDocument();
+    expect(screen.getByText('Ageing points: 5')).toBeInTheDocument();
+    expect(screen.getByText('Husky, female, 2 y 3 mo')).toBeInTheDocument();
+  });
 });
