@@ -20,7 +20,10 @@ describe('createDog', () => {
       bornOn: '2027-01-05',
       id: 0,
       motherId: null,
-      fatherId: null
+      fatherId: null,
+      unbornPuppies: [],
+      newbornPuppies: [],
+      lastBirthAge: null
     });
   });
 
@@ -45,5 +48,12 @@ describe('createDog', () => {
   it('should initialize age to 24 months', () => {
     const dog = createDog(validName, validBreed, validSex, '2027-01-05');
     expect(dog.ageInMonths).toBe(24);
+  });
+
+  it('should initialize new fields correctly', () => {
+    const dog = createDog(validName, validBreed, validSex, '2027-01-05');
+    expect(dog.unbornPuppies).toEqual([]);
+    expect(dog.newbornPuppies).toEqual([]);
+    expect(dog.lastBirthAge).toBeNull();
   });
 });

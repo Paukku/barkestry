@@ -10,5 +10,19 @@ export function createDog(name: string, breed: string, sex: 'male' | 'female', b
     throw new Error('Invalid breed');
   }
 
-  return { name, breed, sex, energy: 100, hunger: 0, ageInMonths: 24, bornOn, id: 0, motherId: null, fatherId: null };
+  return {
+    name, 
+    breed, 
+    sex, 
+    energy: 100, 
+    hunger: 0, 
+    ageInMonths: 24, 
+    bornOn, 
+    id: 0, 
+    motherId: null, 
+    fatherId: null, 
+    unbornPuppies: [], 
+    newbornPuppies: [], 
+    lastBirthAge: null
+  };
 }

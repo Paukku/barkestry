@@ -10,4 +10,7 @@ export interface Dog {
   id: number;
   motherId: number | null;
   fatherId: number | null;
+  unbornPuppies: Dog[];
+  newbornPuppies: Dog[];
+  lastBirthAge: number | null;
 }

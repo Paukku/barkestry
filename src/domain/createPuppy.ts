@@ -12,6 +12,9 @@ export function createPuppy(name: string, breed: string, random: number): Dog {
     bornOn: null,
     id: 0,
     motherId: null,
-    fatherId: null
+    fatherId: null,
+    unbornPuppies: [],
+    newbornPuppies: [],
+    lastBirthAge: null
   };
 }

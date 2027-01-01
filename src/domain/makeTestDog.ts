@@ -13,6 +13,9 @@ export function makeTestDog(changes: Partial<Dog> = {}): Dog {
     id: 0,
     motherId: null,
     fatherId: null,
+    unbornPuppies: [],
+    newbornPuppies: [],
+    lastBirthAge: null,
     ...changes
   };
 }
