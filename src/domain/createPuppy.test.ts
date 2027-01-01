@@ -10,10 +10,14 @@ describe('createPuppy', () => {
       sex: 'female',
       energy: 100,
       hunger: 0,
-      age: 0,
+      ageInMonths: 0,
+      bornOn: null,
       id: 0,
       motherId: null,
-      fatherId: null
+      fatherId: null,
+      unbornPuppies: [],
+      newbornPuppies: [],
+      lastBirthAge: null
     });
   });
 
@@ -31,5 +35,12 @@ describe('createPuppy', () => {
     const puppy = createPuppy('', 'Unknown', 0.5);
     expect(puppy.name).toBe('');
     expect(puppy.breed).toBe('Unknown');
+  });
+
+  it('should initialize new fields correctly', () => {
+    const puppy = createPuppy('Luna', 'Husky', 0.1);
+    expect(puppy.unbornPuppies).toEqual([]);
+    expect(puppy.newbornPuppies).toEqual([]);
+    expect(puppy.lastBirthAge).toBeNull();
   });
 });

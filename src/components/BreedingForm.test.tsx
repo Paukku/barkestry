@@ -1,129 +1,74 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-import { BreedingForm } from "./BreedingForm";
-import { Dog } from "../domain/dog";
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { makeTestDog } from '../domain/makeTestDog';
+import { BreedingForm } from './BreedingForm';
 
-const mockDogs: Dog[] = [
-  {
-    id: 1,
-    name: "Luna",
-    breed: "Husky",
-    sex: "female",
-    energy: 100,
-    hunger: 0,
-    age: 3,
-    motherId: null,
-    fatherId: null
-  },
-  {
-    id: 2,
-    name: "Apollo",
-    breed: "Husky",
-    sex: "male",
-    energy: 100,
-    hunger: 0,
-    age: 3,
-    motherId: null,
-    fatherId: null
-  },
-  {
-    id: 3,
-    name: "Nova",
-    breed: "White Shepherd",
-    sex: "female",
-    energy: 100,
-    hunger: 0,
-    age: 3,
-    motherId: null,
-    fatherId: null
-  },
-  {
-    id: 4,
-    name: "Rocky",
-    breed: "Husky",
-    sex: "male",
-    energy: 100,
-    hunger: 0,
-    age: 3,
-    motherId: null,
-    fatherId: null
-  }
-];
+const luna = makeTestDog({ id: 1, name: 'Luna' });
+const nova = makeTestDog({ id: 2, name: 'Nova', breed: 'White Shepherd' });
+const bella = makeTestDog({ id: 3, name: 'Bella' });
+const rocky = makeTestDog({ id: 4, name: 'Rocky', sex: 'male' });
+const max = makeTestDog({ id: 5, name: 'Max', sex: 'male', motherId: 1 });
+const rex = makeTestDog({ id: 6, name: 'Rex', sex: 'male' });
+const dogs = [luna, nova, bella, rocky, max, rex];
 
-describe("BreedingForm", () => {
-  it("should filter dogs by sex and select the first available dog of each sex by default", () => {
-    render(<BreedingForm dogs={mockDogs} onBreed={vi.fn()} />);
+function getNames(label: string) {
+  const select = screen.getByLabelText<HTMLSelectElement>(label);
+  return [...select.options].map((option) => option.text);
+}
 
-    const motherSelect = screen.getByLabelText("Mother");
-    const fatherSelect = screen.getByLabelText("Father");
+describe('BreedingForm', () => {
+  it('should list only mothers that have a suitable father', () => {
+    render(<BreedingForm dogs={dogs} onBreed={vi.fn()} />);
 
-    // Check if only females are in Mother select
-    const motherOptions = motherSelect.querySelectorAll("option");
-    expect(motherOptions).toHaveLength(2);
-    expect(motherOptions[0].textContent).toBe("Luna");
-    expect(motherOptions[1].textContent).toBe("Nova");
-
-    // Check if only males are in Father select
-    const fatherOptions = fatherSelect.querySelectorAll("option");
-    expect(fatherOptions).toHaveLength(2);
-    expect(fatherOptions[0].textContent).toBe("Apollo");
-    expect(fatherOptions[1].textContent).toBe("Rocky");
-
-    // Check default selections
-    expect(motherSelect).toHaveDisplayValue("Luna");
-    expect(fatherSelect).toHaveDisplayValue("Apollo");
+    expect(getNames('Mother')).toEqual(['Luna', 'Bella']);
+    expect(screen.getByLabelText('Mother')).toHaveDisplayValue('Luna');
   });
 
-  it("should disable the button and show error message when dogs cannot breed", () => {
-    // Nova (White Shepherd) and Apollo (Husky) cannot breed
-    render(<BreedingForm dogs={mockDogs} onBreed={vi.fn()} />);
+  it('should list only fathers that suit the selected mother', () => {
+    render(<BreedingForm dogs={dogs} onBreed={vi.fn()} />);
+    expect(getNames('Father')).toEqual(['Rocky', 'Rex']);
 
-    const motherSelect = screen.getByLabelText("Mother");
-    const fatherSelect = screen.getByLabelText("Father");
+    fireEvent.change(screen.getByLabelText('Mother'), { target: { value: '3' } });
 
-    fireEvent.change(motherSelect, { target: { value: "3" } });
-    fireEvent.change(fatherSelect, { target: { value: "2" } });
-
-    const breedButton = screen.getByRole("button", { name: "Breed" });
-    expect(breedButton).toBeDisabled();
-    expect(screen.getByText("These dogs cannot breed")).toBeInTheDocument();
+    expect(getNames('Father')).toEqual(['Rocky', 'Max', 'Rex']);
   });
 
-  it("should enable the button and hide error message when dogs can breed", () => {
-    // Luna (Husky) and Apollo (Husky) can breed
-    render(<BreedingForm dogs={mockDogs} onBreed={vi.fn()} />);
+  it('should call onBreed with the selected dogs', () => {
+    const onBreed = vi.fn();
+    render(<BreedingForm dogs={dogs} onBreed={onBreed} />);
 
-    const motherSelect = screen.getByLabelText("Mother");
-    const fatherSelect = screen.getByLabelText("Father");
+    fireEvent.change(screen.getByLabelText('Mother'), { target: { value: '3' } });
+    fireEvent.change(screen.getByLabelText('Father'), { target: { value: '5' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Breed' }));
 
-    fireEvent.change(motherSelect, { target: { value: "1" } });
-    fireEvent.change(fatherSelect, { target: { value: "2" } });
-
-    const breedButton = screen.getByRole("button", { name: "Breed" });
-    expect(breedButton).toBeEnabled();
-    expect(screen.queryByText("These dogs cannot breed")).not.toBeInTheDocument();
+    expect(onBreed).toHaveBeenCalledTimes(1);
+    expect(onBreed).toHaveBeenCalledWith(bella, max);
   });
 
-  it("should call onBreed with the correct dog objects when button is clicked", () => {
-    const onBreedMock = vi.fn();
-    render(<BreedingForm dogs={mockDogs} onBreed={onBreedMock} />);
+  it('should select the first father when the chosen one does not suit a new mother', () => {
+    render(<BreedingForm dogs={dogs} onBreed={vi.fn()} />);
+    fireEvent.change(screen.getByLabelText('Mother'), { target: { value: '3' } });
+    fireEvent.change(screen.getByLabelText('Father'), { target: { value: '5' } });
 
-    const motherSelect = screen.getByLabelText("Mother");
-    const fatherSelect = screen.getByLabelText("Father");
+    fireEvent.change(screen.getByLabelText('Mother'), { target: { value: '1' } });
 
-    fireEvent.change(motherSelect, { target: { value: "1" } });
-    fireEvent.change(fatherSelect, { target: { value: "2" } });
-
-    fireEvent.click(screen.getByRole("button", { name: "Breed" }));
-
-    expect(onBreedMock).toHaveBeenCalledWith(
-      mockDogs.find(d => d.id === 1)!,
-      mockDogs.find(d => d.id === 2)!
-    );
+    expect(screen.getByLabelText('Father')).toHaveDisplayValue('Rocky');
   });
 
-  it("should have the class name 'breeding' on the outermost element", () => {
-    const { container } = render(<BreedingForm dogs={mockDogs} onBreed={vi.fn()} />);
-    expect(container.firstChild).toHaveAttribute("class", "breeding");
+  it('should select the next mother when the chosen one can no longer breed', () => {
+    const { rerender } = render(<BreedingForm dogs={dogs} onBreed={vi.fn()} />);
+    const pregnantLuna = { ...luna, unbornPuppies: [makeTestDog()] };
+
+    rerender(<BreedingForm dogs={[pregnantLuna, ...dogs.slice(1)]} onBreed={vi.fn()} />);
+
+    expect(getNames('Mother')).toEqual(['Bella']);
+  });
+
+  it('should only tell that no dogs can breed if there is no pair', () => {
+    render(<BreedingForm dogs={[luna, nova]} onBreed={vi.fn()} />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('No dogs can breed now');
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 });

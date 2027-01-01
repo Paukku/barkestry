@@ -51,24 +51,90 @@ header p {
   font-size: 18px;
 }
 
-.breeding {
+.day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wooden boxes for the forms. */
+.breeding,
+.litter,
+.adoption {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   align-items: end;
   gap: 8px 12px;
-  max-width: 560px;
+  max-width: 640px;
   margin: 20px auto 0;
-  padding: 14px 20px 10px;
+  padding: 14px 20px 16px;
   border: 3px solid var(--wood-dark);
   border-radius: 14px;
   background: var(--wood);
 }
 
-.breeding label {
+.litter,
+.adoption {
+  padding-bottom: 10px;
+}
+
+.adoption {
+  margin-top: 40px;
+}
+
+.litter h2,
+.adoption h2,
+.puppies,
+.breeding p,
+form .message {
+  grid-column: 1 / -1;
+}
+
+.litter h2,
+.adoption h2,
+.breeding p {
+  margin: 0;
+}
+
+.litter h2,
+.adoption h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.breeding label,
+form label {
   font-weight: 700;
 }
 
-.breeding select {
+.puppies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.puppies label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.puppies input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+select,
+form label > input:not([type='radio']) {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -80,12 +146,8 @@ header p {
   font: inherit;
 }
 
-.breeding button {
-  padding: 0 22px;
-}
-
-.breeding .message {
-  grid-column: 1 / -1;
+button {
+  padding: 0 18px;
 }
 
 .yard {
@@ -126,7 +188,15 @@ header p {
 }
 
 .sign p {
-  margin: 2px 0 12px;
+  margin: 2px 0 0;
+}
+
+.sign .state {
+  font-weight: 700;
+}
+
+.sign p + .stat {
+  margin-top: 12px;
 }
 
 .stat {
@@ -192,14 +262,24 @@ button:enabled:active {
 }
 
 button:focus-visible,
-select:focus-visible {
+select:focus-visible,
+input:focus-visible {
   outline: 3px solid #2f7fb8;
   outline-offset: 2px;
 }
 
+.actions button {
+  padding: 0 6px;
+}
+
+/* Ageing is a bigger step than the daily care above it. */
+.actions button:last-child {
+  grid-column: 1 / -1;
+}
+
 /* Keeps its height, so that nothing jumps when a message appears. */
 .sign .message,
-.breeding .message {
+form .message {
   min-height: 24px;
   margin: 8px 0 0;
   color: #9c2413;

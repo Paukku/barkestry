@@ -1,30 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { breedDogs } from './breedDogs';
 import { Dog } from './dog';
+import { makeTestDog } from './makeTestDog';
 
-const validMother: Dog = {
-  name: 'Luna', 
-  breed: 'Husky', 
-  energy: 100, 
-  hunger: 0, 
-  sex: 'female', 
-  age: 3,
-  id: 7,
-  motherId: null,
-  fatherId: null
-};
+const validMother: Dog = makeTestDog({ name: 'Luna', breed: 'Husky', sex: 'female', ageInMonths: 36, id: 7 });
 
-const validFather: Dog = {
-  name: 'Apollo', 
-  breed: 'Husky', 
-  energy: 100, 
-  hunger: 0, 
-  sex: 'male', 
-  age: 3,
-  id: 8,
-  motherId: null,
-  fatherId: null
-};
+const validFather: Dog = makeTestDog({ name: 'Apollo', breed: 'Husky', sex: 'male', ageInMonths: 36, id: 8 });
 
 describe('breedDogs', () => {
   it('should throw an error if the dogs cannot breed', () => {
@@ -38,21 +19,11 @@ describe('breedDogs', () => {
       callCount++;
       return 0;
     };
-    
+
     const puppies = breedDogs(validMother, validFather, randomFn);
 
     expect(puppies).toHaveLength(1);
-    expect(puppies[0]).toEqual({
-      name: 'Puppy 1',
-      breed: 'Husky',
-      sex: 'female',
-      energy: 100,
-      hunger: 0,
-      age: 0,
-      id: 0,
-      motherId: 7,
-      fatherId: 8
-    });
+    expect(puppies[0]).toEqual(makeTestDog({ name: 'Puppy 1', breed: 'Husky', sex: 'female', ageInMonths: 0, motherId: 7, fatherId: 8 }));
     expect(callCount).toBe(2);
   });
 
@@ -62,43 +33,13 @@ describe('breedDogs', () => {
       callCount++;
       return 0.99;
     };
-    
+
     const puppies = breedDogs(validMother, validFather, randomFn);
 
     expect(puppies).toHaveLength(3);
-    expect(puppies[0]).toEqual({
-      name: 'Puppy 1',
-      breed: 'Husky',
-      sex: 'male',
-      energy: 100,
-      hunger: 0,
-      age: 0,
-      id: 0,
-      motherId: 7,
-      fatherId: 8
-    });
-    expect(puppies[1]).toEqual({
-      name: 'Puppy 2',
-      breed: 'Husky',
-      sex: 'male',
-      energy: 100,
-      hunger: 0,
-      age: 0,
-      id: 0,
-      motherId: 7,
-      fatherId: 8
-    });
-    expect(puppies[2]).toEqual({
-      name: 'Puppy 3',
-      breed: 'Husky',
-      sex: 'male',
-      energy: 100,
-      hunger: 0,
-      age: 0,
-      id: 0,
-      motherId: 7,
-      fatherId: 8
-    });
+    expect(puppies[0]).toEqual(makeTestDog({ name: 'Puppy 1', breed: 'Husky', sex: 'male', ageInMonths: 0, motherId: 7, fatherId: 8 }));
+    expect(puppies[1]).toEqual(makeTestDog({ name: 'Puppy 2', breed: 'Husky', sex: 'male', ageInMonths: 0, motherId: 7, fatherId: 8 }));
+    expect(puppies[2]).toEqual(makeTestDog({ name: 'Puppy 3', breed: 'Husky', sex: 'male', ageInMonths: 0, motherId: 7, fatherId: 8 }));
     expect(callCount).toBe(4);
   });
 
@@ -106,9 +47,9 @@ describe('breedDogs', () => {
     const randomFn = () => 0.5;
     const motherCopy = { ...validMother };
     const fatherCopy = { ...validFather };
-    
+
     breedDogs(validMother, validFather, randomFn);
-    
+
     expect(validMother).toEqual(motherCopy);
     expect(validFather).toEqual(fatherCopy);
   });
@@ -116,7 +57,7 @@ describe('breedDogs', () => {
   it('should return puppies with the mother breed', () => {
     const randomFn = () => 0.5;
     const puppies = breedDogs(validMother, validFather, randomFn);
-    
+
     puppies.forEach(puppy => {
       expect(puppy.breed).toBe(validMother.breed);
     });
