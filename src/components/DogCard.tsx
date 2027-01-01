@@ -25,6 +25,8 @@ export function DogCard({ dog, onChange }: DogCardProps) {
     }
   }
 
+  const hasNewbornPuppies = dog.newbornPuppies.length > 0;
+
   return (
     <li className="dog">
       <DogPicture dog={dog} />
@@ -33,13 +35,18 @@ export function DogCard({ dog, onChange }: DogCardProps) {
         <p>
           {dog.breed}, {dog.sex}, {formatAge(dog.ageInMonths)}
         </p>
+        {dog.bornOn !== null && <p>Born {dog.bornOn}</p>}
+        {dog.unbornPuppies.length > 0 && <p>Pregnant</p>}
+        {hasNewbornPuppies && <p>Choose a puppy first</p>}
         <StatMeter label="Energy" value={dog.energy} />
         <StatMeter label="Hunger" value={dog.hunger} />
-        <div className="actions">
-          <button onClick={() => act(playWithDog)}>Play</button>
-          <button onClick={() => act(feedDog)}>Feed</button>
-          <button onClick={() => act(restDog)}>Rest</button>
-        </div>
+        {!hasNewbornPuppies && (
+          <div className="actions">
+            <button onClick={() => act(playWithDog)}>Play</button>
+            <button onClick={() => act(feedDog)}>Feed</button>
+            <button onClick={() => act(restDog)}>Rest</button>
+          </div>
+        )}
         <p className="message" role="status">
           {message}
         </p>

@@ -62,4 +62,28 @@ describe('DogCard', () => {
     render(<DogCard dog={{ ...dog, ageInMonths: 0 }} onChange={() => {}} />);
     expect(screen.getByText('Husky, female, 0 mo')).toBeInTheDocument();
   });
+
+  it('should show the birth date if bornOn is provided', () => {
+    render(<DogCard dog={{ ...dog, bornOn: '2027-01-05' }} onChange={() => {}} />);
+    expect(screen.getByText('Born 2027-01-05')).toBeInTheDocument();
+  });
+
+  it('should not show birth date if bornOn is null', () => {
+    render(<DogCard dog={{ ...dog, bornOn: null }} onChange={() => {}} />);
+    expect(screen.queryByText(/Born/)).not.toBeInTheDocument();
+  });
+
+  it('should show Pregnant if the dog has unborn puppies', () => {
+    render(<DogCard dog={{ ...dog, unbornPuppies: [makeTestDog()] }} onChange={() => {}} />);
+    expect(screen.getByText('Pregnant')).toBeInTheDocument();
+  });
+
+  it('should show Choose a puppy first and hide buttons if the dog has newborn puppies', () => {
+    render(<DogCard dog={{ ...dog, newbornPuppies: [makeTestDog()] }} onChange={() => {}} />);
+    
+    expect(screen.getByText('Choose a puppy first')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Play' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Feed' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Rest' })).not.toBeInTheDocument();
+  });
 });
