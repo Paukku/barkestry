@@ -76,4 +76,19 @@ describe("addDog", () => {
     expect(initialKennel.nextId).toBe(1);
     expect(initialDog).toEqual(originalDog);
   });
+
+  it("should preserve the day, ageingPoints, and lastAdoptionDay values", () => {
+    const customKennel: Kennel = {
+      ...createKennel(),
+      day: 10,
+      ageingPoints: 50,
+      lastAdoptionDay: 5
+    };
+
+    const newKennel = addDog(customKennel, initialDog);
+
+    expect(newKennel.day).toBe(10);
+    expect(newKennel.ageingPoints).toBe(50);
+    expect(newKennel.lastAdoptionDay).toBe(5);
+  });
 });

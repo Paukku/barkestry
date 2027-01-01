@@ -11,6 +11,14 @@ describe('createKennel', () => {
     expect(kennel.nextId).toBe(1);
   });
 
+  it('should initialize new fields with correct default values', () => {
+    const kennel = createKennel();
+    
+    expect(kennel.day).toBe(1);
+    expect(kennel.ageingPoints).toBe(4);
+    expect(kennel.lastAdoptionDay).toBeNull();
+  });
+
   it('should return a new kennel object on every call (distinct references)', () => {
     const kennel1 = createKennel();
     const kennel2 = createKennel();
