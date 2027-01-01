@@ -83,8 +83,8 @@ describe("startNextDay", () => {
     const newKennel = startNextDay(initialKennel, "2027-01-05");
     
     expect(newKennel).not.toBe(initialKennel);
-    expect(initialKennel.day).toBe(initialKennel.day);
-    expect(initialKennel.ageingPoints).toBe(initialKennel.ageingPoints);
-    expect(initialKennel.dogs[0]).toEqual(initialKennel.dogs[0]);
+    expect(initialKennel.day).toBe(1);
+    expect(initialKennel.ageingPoints).toBe(4);
+    expect(initialKennel.dogs[0].ageInMonths).toBe(24);
   });
 });
